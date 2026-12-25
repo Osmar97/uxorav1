@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Logo } from "@/components/Logo";
-import { company, complaintsBook, hasCompanyDetails } from "@/content/site";
+import { company, complaintsBook } from "@/content/site";
 
 export const wrap = "mx-auto w-full max-w-[1280px] px-6";
 export const twoColumns = "grid grid-cols-1 gap-x-[72px] md:grid-cols-2";
@@ -43,8 +43,9 @@ export function Layout({ children, overStory }: { children: ReactNode; overStory
         <div className={`${wrap} ${twoColumns} gap-y-4 pb-9 pt-10 text-small text-band`}>
           <p>
             UXORA é uma marca usada por {company.name}
-            {hasCompanyDetails &&
-              ` Sede: ${company.office}. NIPC e matrícula: ${company.taxNumber}, C.R.C. de ${company.registry}. Capital social: ${company.shareCapital}.`}
+            {` Sede: ${company.office}. NIPC: ${company.taxNumber}.`}
+            {company.registry && ` Matrícula: ${company.registry}.`}
+            {company.shareCapital && ` Capital social: ${company.shareCapital}.`}
             <br />
             As fotografias são ilustrativas e não mostram clientes nem a equipa.
           </p>

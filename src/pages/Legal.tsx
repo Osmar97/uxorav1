@@ -8,8 +8,8 @@ export function LegalInformation() {
     ["Denominação", company.name],
     ["Marca", "UXORA"],
     ["Sede", company.office],
-    ["NIPC e matrícula", company.taxNumber],
-    ["Conservatória do Registo Comercial", company.registry],
+    ["NIPC", company.taxNumber],
+    ["Matrícula", company.registry],
     ["Capital social", company.shareCapital],
     ["Telefone", contact.phone],
     ["Email", contact.email],
@@ -29,7 +29,7 @@ export function LegalInformation() {
         </dl>
         {!(hasCompanyDetails && contact.email) && (
           <p data-incomplete="">
-            Este é um endereço provisório. Os dados do registo da empresa e o email são acrescentados em breve.
+            Este é um endereço provisório. A matrícula, o capital social e o email são acrescentados em breve.
           </p>
         )}
         <h2>Exemplos fictícios</h2>
