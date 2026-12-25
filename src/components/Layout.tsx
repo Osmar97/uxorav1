@@ -43,9 +43,7 @@ export function Layout({ children, overStory }: { children: ReactNode; overStory
         <div className={`${wrap} ${twoColumns} gap-y-4 pb-9 pt-10 text-small text-band`}>
           <p>
             UXORA é uma marca usada por {company.name}
-            {` Sede: ${company.office}. NIPC: ${company.taxNumber}.`}
-            {company.registry && ` Matrícula: ${company.registry}.`}
-            {company.shareCapital && ` Capital social: ${company.shareCapital}.`}
+            {` Sede: ${company.office}. NIPC: ${company.taxNumber}. Matrícula: ${company.registry}. Capital social: ${company.shareCapital}.`}
             <br />
             As fotografias são ilustrativas e não mostram clientes nem a equipa.
           </p>

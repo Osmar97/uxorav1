@@ -9,14 +9,14 @@ export const site = {
   url: "https://uxorav1.vercel.app" as string | null,
 };
 
+/** The spaces inside numbers are no-break spaces (\u00a0), so a number stays on one line. */
 export const company = {
   name: "caminhos obestinados Lda.",
-  office: "Rua Luís de Camões, n.º 106 E, 1.º Dto., 1300-360 Lisboa",
+  office: "Rua Luís de Camões, n.º\u00a0106\u00a0E, 1.º\u00a0Dto., 1300-360 Lisboa",
   /** NIPC. */
-  taxNumber: "517 316 340",
-  /** Registry office and registration number, for example "Conservatória do Registo Comercial de Lisboa, n.º 500 000 000". */
-  registry: null as string | null,
-  shareCapital: null as string | null,
+  taxNumber: "517\u00a0316\u00a0340",
+  registry: "Conservatória do Registo Comercial de Lisboa, n.º\u00a0517\u00a0316\u00a0340",
+  shareCapital: "5.000\u00a0€",
 };
 
 export const contact = {
@@ -33,8 +33,6 @@ export const privacy = {
   /** Date of the last change, written out in Portuguese. */
   updated: "25 de dezembro de 2026",
 };
-
-export const hasCompanyDetails = Object.values(company).every(Boolean);
 
 /** Set to "/relatorio-demonstracao.pdf" and add that file to public/ once the demonstration report is approved. */
 export const reportPath = null as string | null;
