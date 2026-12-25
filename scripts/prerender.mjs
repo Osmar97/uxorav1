@@ -8,7 +8,9 @@ import path from "node:path";
 const dist = path.resolve("dist");
 const ssr = path.resolve("dist-ssr");
 const preview = process.env.PREVIEW === "1";
-const { pages, render, site } = await import(path.join(ssr, "entry-server.js"));
+const { database, loadSavedTexts, pages: listPages, render, site } = await import(path.join(ssr, "entry-server.js"));
+if (!preview) await loadSavedTexts();
+const pages = listPages();
 
 const escape = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const template = await readFile(path.join(dist, "index.html"), "utf8");
@@ -69,6 +71,15 @@ for (const page of pages) {
   }
   await mkdir(path.dirname(path.join(dist, file)), { recursive: true });
   await writeFile(path.join(dist, file), html);
+}
+if (database.url && !preview) {
+  for (const file of ["vercel.json", "public/_headers"]) {
+    if (!(await readFile(file, "utf8")).includes(`connect-src ${database.url}`)) throw new Error(`Add "connect-src ${database.url}" to ${file}`);
+  }
+  // The admin page is an app, not a finished page. It moves to /admin/, and nothing on the site links to it.
+  await mkdir(path.join(dist, "admin"), { recursive: true });
+  await writeFile(path.join(dist, "admin/index.html"), (await readFile(path.join(dist, "admin.html"), "utf8")).replace(/(href|src)="\.\//g, '$1="/'));
+  await rm(path.join(dist, "admin.html"));
 }
 await rm(ssr, { recursive: true, force: true });
 console.log(`Wrote ${pages.length} pages${preview ? " for preview" : ""}.`);

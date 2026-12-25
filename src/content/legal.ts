@@ -1,3 +1,4 @@
+import { database } from "./database";
 import { company, contact, showForm } from "./site";
 import type { Lang } from "./texts";
 
@@ -23,7 +24,7 @@ export const privacy = {
       ],
       [
         "Quem mais tem acesso",
-        "Estes prestadores tratam dados por nossa conta: Vercel Inc., Estados Unidos (alojamento do site). O alojamento regista dados técnicos, como o endereço IP, para entregar as páginas e proteger o serviço. Se nos escrever por WhatsApp, aplicam-se também as regras de privacidade do WhatsApp. Não vendemos dados.",
+        `Estes prestadores tratam dados por nossa conta: Vercel Inc., Estados Unidos (alojamento do site)${database.url ? " e Supabase Pte. Ltd., Singapura (pedidos do formulário, guardados na União Europeia)" : ""}. O alojamento regista dados técnicos, como o endereço IP, para entregar as páginas e proteger o serviço. Se nos escrever por WhatsApp, aplicam-se também as regras de privacidade do WhatsApp. Não vendemos dados.`,
       ],
     ],
     rightsTitle: "Os seus direitos",
@@ -46,7 +47,7 @@ export const privacy = {
       ],
       [
         "Who else has access",
-        "These providers process data for us: Vercel Inc., United States (website hosting). The hosting records technical data, such as the IP address, to deliver the pages and protect the service. If you write to us on WhatsApp, its own privacy rules also apply. We do not sell data.",
+        `These providers process data for us: Vercel Inc., United States (website hosting)${database.url ? " and Supabase Pte. Ltd., Singapore (form enquiries, kept in the European Union)" : ""}. The hosting records technical data, such as the IP address, to deliver the pages and protect the service. If you write to us on WhatsApp, its own privacy rules also apply. We do not sell data.`,
       ],
     ],
     rightsTitle: "Your rights",

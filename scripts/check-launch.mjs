@@ -3,7 +3,7 @@ import { access, readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 
 const problems = [];
-const files = (await readdir("dist", { recursive: true })).filter((f) => f.endsWith(".html"));
+const files = (await readdir("dist", { recursive: true })).filter((f) => f.endsWith(".html") && !f.startsWith("admin"));
 for (const file of files) {
   const html = await readFile(path.join("dist", file), "utf8");
   if (html.includes("data-incomplete")) problems.push(`${file}: the email address is missing`);

@@ -1,17 +1,13 @@
 /** Checks the contact form, explains what is missing and keeps the enquiry in the database. */
-import { enquiries, preview } from "./content/site";
+import { database } from "./content/database";
+import { preview } from "./content/site";
 
 async function save(enquiry: Record<string, string>) {
   // The preview has no database: it only shows what the visitor would see.
   if (preview) return new Promise((done) => setTimeout(done, 600));
-  const response = await fetch(`${enquiries.url}/rest/v1/enquiries`, {
+  const response = await fetch(`${database.url}/rest/v1/enquiries`, {
     method: "POST",
-    headers: {
-      apikey: enquiries.key!,
-      Authorization: `Bearer ${enquiries.key}`,
-      "Content-Type": "application/json",
-      Prefer: "return=minimal",
-    },
+    headers: { apikey: database.key, "Content-Type": "application/json", Prefer: "return=minimal" },
     body: JSON.stringify(enquiry),
     signal: AbortSignal.timeout(15000),
   });

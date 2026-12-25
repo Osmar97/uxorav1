@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { buttonVariants } from "@/components/ui/button";
+import { leaves, withText, type Path } from "@/content/changes";
+import { preview } from "@/content/site";
 import type { Lang, Texts } from "@/content/texts";
 import { cn } from "@/lib/utils";
-
-type Path = (string | number)[];
 
 const sections: Record<keyof Texts, string> = {
   search: "Google e partilha",
@@ -58,24 +58,12 @@ const labels: Record<string, string> = {
   hours: "Horário e visitas",
 };
 
-/** Every text inside a section, with the way to reach it. */
-function leaves(value: unknown, path: Path = []): [Path, string][] {
-  if (typeof value === "string") return [[path, value]];
-  return Object.entries(value as object).flatMap(([key, v]) => leaves(v, [...path, Array.isArray(value) ? Number(key) : key]));
-}
 /** "Bloco 2, Lista 3" for ["items", 1, "list", 2]. */
 const label = (path: Path) =>
   path.reduce<string>((text, step) => {
     if (typeof step === "number") return `${text} ${step + 1}`;
     return text ? `${text}, ${labels[step].toLowerCase()}` : labels[step];
   }, "") || "Texto";
-
-function withText(value: unknown, [step, ...rest]: Path, text: string): unknown {
-  if (step === undefined) return text;
-  const copy = (Array.isArray(value) ? [...value] : { ...(value as object) }) as Record<string | number, unknown>;
-  copy[step] = withText(copy[step], rest, text);
-  return copy;
-}
 
 interface Props {
   texts: Record<Lang, Texts>;
@@ -85,14 +73,27 @@ interface Props {
 export function TextEditor({ texts, onSave }: Props) {
   const [drafts, setDrafts] = useState(texts);
   const [lang, setLang] = useState<Lang>("pt");
-  const [saved, setSaved] = useState(false);
+  const [state, setState] = useState<"" | "saving" | "saved" | "failed">("");
   const changed = (["pt", "en"] as const).filter((l) => JSON.stringify(drafts[l]) !== JSON.stringify(texts[l]));
   const empty = changed.some((l) => leaves(drafts[l]).some(([, text]) => !text.trim()));
 
   async function save() {
-    for (const l of changed) await onSave(l, drafts[l]);
-    setSaved(true);
+    setState("saving");
+    try {
+      for (const l of changed) await onSave(l, drafts[l]);
+      setState("saved");
+    } catch {
+      setState("failed");
+    }
   }
+  const status = () => {
+    if (state === "saving") return "A guardar";
+    if (state === "failed") return "Não foi possível guardar. Tente novamente.";
+    if (empty) return "Há um texto vazio.";
+    if (changed.length) return "Tem alterações por guardar.";
+    if (state === "saved") return preview ? "Alterações guardadas." : "Guardado. O site mostra as alterações dentro de minutos.";
+    return "Sem alterações.";
+  };
 
   return (
     <section className="mt-9 pb-28">
@@ -128,8 +129,8 @@ export function TextEditor({ texts, onSave }: Props) {
                     lang={lang === "pt" ? "pt-PT" : "en"}
                     rows={Math.min(8, Math.ceil(text.length / 38) || 1)}
                     onChange={(event) => {
-                      setSaved(false);
-                      setDrafts({ ...drafts, [lang]: withText(drafts[lang], [key, ...path], event.target.value) as Texts });
+                      setState("");
+                      setDrafts({ ...drafts, [lang]: withText(drafts[lang], [key, ...path], event.target.value) });
                     }}
                     className="mt-1 block w-full rounded-control border-[1.5px] border-soft bg-white px-3.5 py-2.5 text-[17px] font-normal leading-normal"
                   />
@@ -142,19 +143,22 @@ export function TextEditor({ texts, onSave }: Props) {
       <div className="fixed inset-x-0 bottom-0 border-t border-ink bg-paper" role="status">
         <div className="mx-auto flex min-h-[72px] max-w-[760px] flex-wrap items-center justify-between gap-3 px-6 py-3">
           <p className="font-semibold">
-            {empty ? "Há um texto vazio." : changed.length ? "Tem alterações por guardar." : saved ? "Alterações guardadas." : "Sem alterações."}
+            {status()}
           </p>
           <div className="flex gap-2.5">
             {changed.length > 0 && (
               <button
                 type="button"
                 className={cn(buttonVariants({ size: "sm", variant: "outline" }), "border-[1.5px] border-ink")}
-                onClick={() => setDrafts(texts)}
+                onClick={() => {
+                  setState("");
+                  setDrafts(texts);
+                }}
               >
                 Anular
               </button>
             )}
-            <button type="button" className={cn(buttonVariants({ size: "sm" }))} disabled={!changed.length || empty} onClick={save}>
+            <button type="button" className={cn(buttonVariants({ size: "sm" }))} disabled={!changed.length || empty || state === "saving"} onClick={save}>
               Guardar
             </button>
           </div>
