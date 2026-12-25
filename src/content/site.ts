@@ -11,8 +11,10 @@ export const site = {
 
 export const company = {
   name: "caminhos obestinados Lda.",
-  office: null as string | null,
-  taxNumber: null as string | null,
+  office: "Rua Luís de Camões, n.º 106 E, 1.º Dto., 1300-360 Lisboa",
+  /** NIPC. */
+  taxNumber: "517 316 340",
+  /** Registry office and registration number, for example "Conservatória do Registo Comercial de Lisboa, n.º 500 000 000". */
   registry: null as string | null,
   shareCapital: null as string | null,
 };
