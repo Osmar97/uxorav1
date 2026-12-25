@@ -19,7 +19,7 @@ const erased: Record<string, [number, number]> = {
 };
 /** When each caption is on screen. The first is the page heading. */
 const captionTimes = [
-  [-1, 0.1],
+  [-1, 0.045],
   [0.13, 0.42],
   [0.485, 0.66],
   [0.69, 0.8],
@@ -46,7 +46,11 @@ export function playStory(story: HTMLElement) {
     end: Number(path.dataset.end),
     erased: erased[path.dataset.part!],
   }));
-  const show = (element: HTMLElement, amount: number) => (element.style.opacity = String(amount));
+  const show = (element: HTMLElement, amount: number) => {
+    element.style.opacity = String(amount);
+    // So that the links of a heading that has faded out can't be reached.
+    element.style.visibility = amount ? "visible" : "hidden";
+  };
   const real: [HTMLElement, number, number][] = [
     [get(".phone-page"), 0.4, 0.41],
     [get(".phone-body"), 0.405, 0.435],
@@ -62,11 +66,13 @@ export function playStory(story: HTMLElement) {
   const reveals = [...document.querySelectorAll<HTMLElement>(".reveal")];
   /** Text beside the phone: large screens, and phones held sideways. Same condition as in index.css. */
   const wide = matchMedia("(min-width: 900px), (orientation: landscape) and (max-height: 500px)");
-  /** The phone starts below the opening text, which takes more lines on narrow screens or with larger letters. */
+  /** On narrow screens the phone waits below the opening text and moves up when that text has faded. */
+  let openTop = 0;
   let top = 0;
   let noticeHeight = 0;
   const measure = () => {
-    top = wide.matches ? 88 : Math.max(176, captions[0].offsetTop + captions[0].offsetHeight + 16);
+    top = wide.matches ? 88 : 176;
+    openTop = wide.matches ? top : Math.max(top, captions[0].offsetTop + captions[0].offsetHeight + 24);
     noticeHeight = notice.offsetHeight;
   };
   /** The first strokes draw themselves, so the opening screen shows what is about to happen. */
@@ -87,7 +93,7 @@ export function playStory(story: HTMLElement) {
       const p = clamp(-box.top / (box.height - pin.clientHeight));
       const scale = Math.min((height - top - (wide.matches ? 46 : 36)) / 600, 1.15);
       const tilt = (1 - between(p, 0.4, 0.55)) * -1.6;
-      phone.style.top = `${top}px`;
+      phone.style.top = `${openTop + (top - openTop) * ease(between(p, 0.05, 0.13))}px`;
       phone.style.transform = `translateX(-50%) scale(${scale}) rotate(${tilt}deg)`;
 
       const drawn = Math.max(p, begun);

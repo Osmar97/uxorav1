@@ -19,16 +19,20 @@ const font = (pattern) => {
   return `<link rel="preload" href="./assets/${file}" as="font" type="font/woff2" crossorigin>`;
 };
 const text = font(/^schibsted-grotesk-latin-wght-normal.*\.woff2$/);
-// The homepage opens with a handwritten heading.
+// The homepages open with a handwritten heading.
 const handwriting = font(/^shantell-sans-latin-500-normal.*\.woff2$/);
+
+/** The file name of a page in the preview: "/en/legal/" is "en-legal.html". */
+const flat = (address) => `${address.replace(/^\/|\/$|\.html$/g, "").replace(/\//g, "-") || "index"}.html`;
+const locale = { pt: "pt-PT", en: "en" };
 
 for (const page of pages) {
   const head = [
     `<title>${escape(page.title)}</title>`,
     `<meta name="description" content="${escape(page.description)}">`,
-    page.path === "/" ? handwriting + text : text,
+    page.home ? handwriting + text : text,
     `<meta property="og:type" content="website">`,
-    `<meta property="og:locale" content="pt_PT">`,
+    `<meta property="og:locale" content="${page.lang === "pt" ? "pt_PT" : "en_GB"}">`,
     `<meta property="og:site_name" content="UXORA">`,
     `<meta property="og:title" content="${escape(page.title)}">`,
     `<meta property="og:description" content="${escape(page.description)}">`,
@@ -37,23 +41,28 @@ for (const page of pages) {
     head.push(
       `<link rel="canonical" href="${site.url}${page.path}">`,
       `<meta property="og:url" content="${site.url}${page.path}">`,
-      `<meta property="og:image" content="${site.url}/og.png">`,
+      `<meta property="og:image" content="${site.url}/og${page.lang === "en" ? "-en" : ""}.png">`,
       `<meta name="twitter:card" content="summary_large_image">`,
     );
   }
+  if (site.url && page.versions) {
+    for (const [lang, address] of Object.entries(page.versions)) {
+      head.push(`<link rel="alternate" hreflang="${locale[lang]}" href="${site.url}${address}">`);
+    }
+  }
   if (!site.launched || page.path === "/404.html") head.push(`<meta name="robots" content="noindex">`);
 
-  let html = template.replace("<!--head-->", () => head.join("\n    ")).replace("<!--app-->", () => render(page));
-  // Only the homepage needs the script.
-  if (page.path !== "/") html = html.replace(/\s*<script type="module"[^>]*><\/script>/, "");
+  let html = template.replace('lang="pt-PT"', `lang="${locale[page.lang]}"`).replace("<!--head-->", () => head.join("\n    ")).replace("<!--app-->", () => render(page));
+  // Only the homepages need the script.
+  if (!page.home) html = html.replace(/\s*<script type="module"[^>]*><\/script>/, "");
 
   let file = page.path.endsWith("/") ? `${page.path}index.html` : page.path;
   if (preview) {
-    file = page.path === "/" ? "/index.html" : `${page.path.replace(/\/$|\.html$/g, "")}.html`;
+    file = flat(page.path);
     html = html
-      .replace(/href="\/#/g, page.path === "/" ? 'href="#' : 'href="index.html#')
-      .replace(/href="\/"/g, 'href="index.html"')
-      .replace(/href="\/([\w-]+)\/(#[\w-]+)?"/g, 'href="$1.html$2"')
+      .replace(/href="(\/[^"#]*)(#[^"]*)?"/g, (link, target, hash = "") =>
+        pages.some((p) => p.path === target) ? `href="${target === page.path && hash ? hash : flat(target) + hash}"` : link,
+      )
       .replace(/(href|src)="\/(?=\w)/g, '$1="./');
   } else {
     html = html.replace(/(href|src)="\.\//g, '$1="/');

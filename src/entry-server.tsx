@@ -1,6 +1,9 @@
 import type { ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { legal, privacy } from "@/content/legal";
+import { paths, type PageName } from "@/content/paths";
 import { site } from "@/content/site";
+import { texts, type Lang } from "@/content/texts";
 import { Home } from "@/pages/Home";
 import { LegalInformation, NotFound, Privacy } from "@/pages/Legal";
 
@@ -8,33 +11,35 @@ export { site };
 
 interface Page {
   path: string;
+  lang: Lang;
+  /** Has the opening and the contact form, so it needs the script. */
+  home?: boolean;
+  /** The same page in each language. */
+  versions?: Record<Lang, string>;
   title: string;
   description: string;
   element: ReactElement;
 }
 
+const page = (name: PageName, lang: Lang, title: string, description: string, element: ReactElement): Page => ({
+  path: paths[name][lang],
+  lang,
+  home: name === "home",
+  versions: paths[name],
+  title,
+  description,
+  element,
+});
+
 export const pages: Page[] = [
-  {
-    path: "/",
-    title: "UXORA | Soluções Digitais e Automação Empresarial",
-    description:
-      "Criamos websites, automatizamos tarefas e organizamos a informação de pequenas e médias empresas, na península de Setúbal e na Grande Lisboa.",
-    element: <Home />,
-  },
-  {
-    path: "/informacao-legal/",
-    title: "Informação legal | UXORA",
-    description: "Dados da empresa que usa a marca UXORA.",
-    element: <LegalInformation />,
-  },
-  {
-    path: "/privacidade/",
-    title: "Privacidade | UXORA",
-    description: "Como a UXORA trata os dados de quem a contacta.",
-    element: <Privacy />,
-  },
+  ...(["pt", "en"] as const).flatMap((lang) => [
+    page("home", lang, texts[lang].search.title, texts[lang].search.description, <Home lang={lang} />),
+    page("legal", lang, `${legal[lang].title} | UXORA`, `${legal[lang].intro} Caminhos Obstinados Lda.`, <LegalInformation lang={lang} />),
+    page("privacy", lang, `${privacy[lang].title} | UXORA`, privacy[lang].intro, <Privacy lang={lang} />),
+  ]),
   {
     path: "/404.html",
+    lang: "pt",
     title: "Página não encontrada | UXORA",
     description: "Esta página não existe.",
     element: <NotFound />,

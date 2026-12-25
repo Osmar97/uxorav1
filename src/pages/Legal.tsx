@@ -1,114 +1,97 @@
 import { Layout, wrap } from "@/components/Layout";
-import { company, complaintsBook, contact, photos, privacy, reportPath } from "@/content/site";
+import { legal, privacy } from "@/content/legal";
+import { company, complaintsBook, contact, photos } from "@/content/site";
+import type { Lang } from "@/content/texts";
 
 const page = `${wrap} prose-page pt-[clamp(18px,4vw,52px)]`;
 
-export function LegalInformation() {
-  const rows = [
-    ["Denominação", company.name],
-    ["Marca", "UXORA"],
-    ["Sede", company.office],
-    ["NIPC", company.taxNumber],
-    ["Matrícula", company.registry],
-    ["Capital social", company.shareCapital],
-    ["Telefone", contact.phone],
-    ["Email", contact.email],
-  ].filter(([, value]) => value);
+export function LegalInformation({ lang }: { lang: Lang }) {
+  const t = legal[lang];
+  const values = [
+    company.name,
+    "UXORA",
+    company.office,
+    company.taxNumber,
+    company.registry,
+    company.shareCapital,
+    contact.email ? null : contact.phone,
+    contact.email,
+  ];
   return (
-    <Layout>
-      <article className={page}>
-        <h1>Informação legal</h1>
-        <p>Este site apresenta os serviços da UXORA, uma marca usada por {company.name}</p>
-        <dl className="facts">
-          {rows.map(([label, value]) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
-        {!contact.email && (
-          <p data-incomplete="">
-            Este é um endereço provisório. O email é acrescentado em breve.
-          </p>
-        )}
-        <h2>Exemplos fictícios</h2>
+    <Layout lang={lang} page="legal">
+      <article className={page} data-incomplete={contact.email ? undefined : ""}>
+        <h1>{t.title}</h1>
         <p>
-          As empresas, as pessoas, os pedidos, as faturas e os valores mostrados nos exemplos
-          {reportPath && " e no relatório de exemplo"} são fictícios. Não representam clientes nem resultados obtidos.
+          {t.intro} {company.name}
         </p>
-        <h2 id="fotografias">Fotografias</h2>
+        <dl className="facts">
+          {t.rows.map(
+            (label, i) =>
+              values[i] && (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{values[i]}</dd>
+                </div>
+              ),
+          )}
+        </dl>
+        <h2>{t.fictionTitle}</h2>
+        <p>{t.fiction}</p>
+        <h2 id="fotografias">{t.photosTitle}</h2>
         <p>
-          As fotografias são ilustrativas e não mostram clientes nem a equipa da UXORA. São usadas com a licença{" "}
-          <a href="https://creativecommons.org/licenses/by/2.0/deed.pt">CC BY 2.0</a>. Foram recortadas, e os desenhos a
-          lápis são as mesmas fotografias com um filtro.
+          {t.photos}{" "}
+          <a href={`https://creativecommons.org/licenses/by/2.0/deed.${lang}`}>CC BY 2.0</a>. {t.photosEdit}
         </p>
         <ul className="max-w-[36em]">
           {Object.values(photos).map((p) => (
             <li key={p.source} className="py-1.5">
-              {p.alt}: <a href={p.source}>{p.title}</a>, de {p.author}
+              {p.alt[lang]}: <a href={p.source}>{p.title}</a>, {t.by} {p.author}
             </li>
           ))}
         </ul>
-        <h2>Reclamações</h2>
+        <h2>{t.complaintsTitle}</h2>
         <p>
-          Pode apresentar uma reclamação no <a href={complaintsBook}>Livro de Reclamações eletrónico</a>.
+          {t.complaints} <a href={complaintsBook}>{t.complaintsBook}</a>.
         </p>
       </article>
     </Layout>
   );
 }
 
-export function Privacy() {
+export function Privacy({ lang }: { lang: Lang }) {
+  const t = privacy[lang];
   return (
-    <Layout>
+    <Layout lang={lang} page="privacy">
       <article className={page}>
-        <h1>Privacidade</h1>
+        <h1>{t.title}</h1>
+        <p>{t.intro}</p>
+        {t.sections.map(([title, text]) => (
+          <section key={title} className="flex max-w-[36em] flex-col gap-3.5">
+            <h2>{title}</h2>
+            <p>{text}</p>
+          </section>
+        ))}
+        <h2>{t.rightsTitle}</h2>
         <p>
-          Este site não usa cookies e não faz análise de visitas. Só tratamos os dados que nos enviar por telefone ou
-          email.
+          {t.rights} <a href="https://www.cnpd.pt/">Comissão Nacional de Proteção de Dados</a>.
         </p>
-        <h2>Quem trata os dados</h2>
-        <p>
-          O responsável pelo tratamento é {company.name}
-          {contact.email
-            ? ` Pode contactar-nos por email: ${contact.email}.`
-            : ` Pode contactar-nos por telefone: ${contact.phone}.`}
-        </p>
-        <h2>Que dados e para quê</h2>
-        <p>
-          Usamos o seu nome, a empresa, os contactos e o que nos escrever para responder ao seu pedido e, se o quiser,
-          preparar uma proposta. Fazemo-lo a seu pedido, antes de um contrato, ou pelo interesse legítimo em responder a
-          quem nos contacta.
-        </p>
-        <h2>Durante quanto tempo</h2>
-        <p>
-          Guardamos os pedidos de contacto durante: {privacy.retention}. Se houver contrato, aplicam-se os prazos
-          nele indicados e os prazos legais.
-        </p>
-        <h2>Quem mais tem acesso</h2>
-        <p>
-          Estes prestadores tratam dados por nossa conta: {privacy.providers}. O alojamento regista dados técnicos, como o endereço IP, para entregar as páginas e proteger o serviço. Não
-          vendemos dados.
-        </p>
-        <h2>Os seus direitos</h2>
-        <p>
-          Pode pedir acesso, correção, apagamento, limitação ou portabilidade dos seus dados e opor-se ao tratamento.
-          Também pode apresentar queixa à <a href="https://www.cnpd.pt/">Comissão Nacional de Proteção de Dados</a>.
-        </p>
-        <p className="text-soft">Última atualização: {privacy.updated}.</p>
+        <p className="text-soft">{t.updated}</p>
       </article>
     </Layout>
   );
 }
 
+/** One page for both languages, because the host shows it for any wrong address. */
 export function NotFound() {
   return (
-    <Layout>
+    <Layout lang="pt">
       <article className={page}>
         <h1>Esta página não existe</h1>
         <p>
           O endereço pode ter mudado. <a href="/">Voltar à página inicial</a>.
+        </p>
+        <p lang="en">
+          This page does not exist. <a href="/en/">Go to the English homepage</a>.
         </p>
       </article>
     </Layout>
