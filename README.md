@@ -1,73 +1,36 @@
-# Welcome to your Lovable project
+# UXORA website
 
-## Project info
+One Portuguese page and two legal pages. React, TypeScript, Vite and Tailwind, written out as finished HTML at build time. Only the opening of the homepage uses JavaScript in the browser (about 3 KB, no React). There is no form, database or cookie.
 
-**URL**: https://lovable.dev/projects/eda5d1c2-df51-41db-b074-d60f17fa4dda
+## Commands
 
-## How can I edit this code?
+| Command | What it does |
+| --- | --- |
+| `npm install` | Installs what the site needs |
+| `npm run dev` | Starts Vite. The pages are written at build time, so use `npm run build` and `npm run preview` to see them |
+| `npm run build` | Writes the finished site to `dist/` |
+| `npm run build:preview` | Same, with relative links that open from any folder |
+| `npm run check:launch` | After a build, lists everything still missing before the final address |
+| `npm run typecheck`, `npm run lint` | Code checks |
 
-There are several ways of editing your application.
+## Where things are
 
-**Use Lovable**
+- `src/content/site.ts`: company details, contacts, team, services and example figures. The pages leave out a `null` value and say that details are missing.
+- `src/pages/`: the pages. `src/components/InvoiceExample.tsx`: the invoice lines.
+- `src/components/Story.tsx` and `src/story.ts`: the opening, where a drawn phone becomes a real site as the page scrolls. Without JavaScript, or when the visitor prefers less motion, it is a plain section with the finished phone.
+- `public/fotos/`: photographs under CC BY 2.0 and their pencil versions. The credits in `src/content/site.ts` appear on the legal page and must stay there.
+- `tailwind.config.ts` and `src/index.css`: colours and type.
+- `vercel.json` and `public/_headers`: the same security headers, for Vercel and for Cloudflare. Change both.
+- `supabase/`: functions and database rules of the 2025 site. The current site does not use them. Do not reuse them without the fixes in the security audit.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/eda5d1c2-df51-41db-b074-d60f17fa4dda) and start prompting.
+## Addresses
 
-Changes made via Lovable will be committed automatically to this repo.
+The site is live at `https://uxorav1.vercel.app`, a temporary address. Vercel publishes every push to `main`, and search engines are told not to list the site there. To go back to an earlier version, revert the commit on `main`.
 
-**Use your preferred IDE**
+The final address is `https://uxora.pt`, registered at dominios.pt. To move there:
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/eda5d1c2-df51-41db-b074-d60f17fa4dda) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+1. In `src/content/site.ts`, fill in every `null`, add the email provider to `privacy.providers`, set `url` to `https://uxora.pt` and `launched` to `true`. `reportPath` can stay `null`: the site then has no link to the demonstration report.
+2. `npm run build && npm run check:launch` must pass.
+3. Connect the domain to the host. Vercel's free plan does not allow commercial use, so the proposed host is Cloudflare's free plan. It needs the domain's name servers to point to Cloudflare, because the site uses the address without `www`. At dominios.pt they are under Domínios, Gerir domínio, Gestão de Nameservers. If DNSSEC is on there, turn it off first. The mailbox is at dominios.pt, so copy its DNS records to Cloudflare first, as "DNS only". Otherwise email stops arriving.
+4. Redirect `www.uxora.pt` and `uxorav1.vercel.app` to `https://uxora.pt`.
+5. Check on the real address: the three pages, a wrong address (it must show the 404 page), the headers, the link preview, and that email still arrives.
