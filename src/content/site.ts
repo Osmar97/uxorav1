@@ -11,7 +11,7 @@ export const site = {
 
 /** The spaces inside numbers are no-break spaces (\u00a0), so a number stays on one line. */
 export const company = {
-  name: "caminhos obestinados Lda.",
+  name: "Caminhos Obstinados Lda.",
   office: "Rua Luís de Camões, n.º\u00a0106\u00a0E, 1.º\u00a0Dto., 1300-360 Lisboa",
   /** NIPC. */
   taxNumber: "517\u00a0316\u00a0340",
