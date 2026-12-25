@@ -1,4 +1,5 @@
-import { photos, story } from "@/content/site";
+import { photos } from "@/content/site";
+import type { Texts } from "@/content/texts";
 
 /** Small, repeatable irregularities, so the drawing looks the same in every build. */
 function hand(seed: number) {
@@ -46,8 +47,7 @@ const strokes: [part: string, start: number, end: number, path: string][] = [
  * The opening. Without a script, or when the visitor prefers less motion, it is a plain section with the finished
  * phone. Otherwise src/story.ts plays it as the page scrolls.
  */
-export function Story() {
-  const { client, notice, steps } = story;
+export function Story({ opening, example }: Pick<Texts, "opening" | "example">) {
   return (
     <section className="story">
       <div className="story-pin">
@@ -55,36 +55,36 @@ export function Story() {
         <div className="story-stage">
           <div className="story-text">
             <div className="story-open">
-              <h1>Veja o seu site nascer</h1>
-              <p>Criamos websites e automatizamos tarefas para pequenas e médias empresas.</p>
+              <h1>{opening.title}</h1>
+              <p>{opening.text}</p>
+              <div className="story-links">
+                <a href="#contacto">{opening.button}</a>
+                <a href="#servicos">{opening.link}</a>
+              </div>
             </div>
             <ol>
-              {steps.map((step) => (
+              {example.steps.map((step) => (
                 <li key={step}>{step}</li>
               ))}
             </ol>
           </div>
-          <div
-            className="phone"
-            role="img"
-            aria-label="Exemplo: um telemóvel desenhado à mão torna-se o site de uma empresa de reparações, onde alguém faz um pedido."
-          >
+          <div className="phone" role="img" aria-label={`${example.note}: ${example.title}`}>
             <div className="phone-body" />
             <div className="phone-screen">
               <div className="phone-page" />
-              <p className="p-name">{client.name}</p>
+              <p className="p-name">{example.shop}</p>
               <div className="p-menu" />
               <div className="p-photo">
-                <img src={photos.portatil.drawing} alt="" width={660} height={496} />
-                <img src={photos.portatil.src} alt="" width={780} height={586} />
+                <img src={photos.aparelhos.drawing} alt="" width={760} height={507} />
+                <img src={photos.aparelhos.src} alt="" width={1024} height={683} />
               </div>
-              <p className="p-title">{client.title}</p>
-              <p className="p-text">{client.text}</p>
+              <p className="p-title">{example.title}</p>
+              <p className="p-text">{example.text}</p>
               <div className="p-button">
-                <span>{client.button}</span>
-                <span>{client.sent}</span>
+                <span>{example.button}</span>
+                <span>{example.sent}</span>
               </div>
-              <p className="p-foot">{client.foot}</p>
+              <p className="p-foot">{example.foot}</p>
             </div>
             <svg className="phone-drawing" viewBox="0 0 300 600" aria-hidden="true">
               {strokes.map(([part, start, end, path]) => (
@@ -92,7 +92,6 @@ export function Story() {
               ))}
             </svg>
             <div className="phone-hint">
-              Deslize
               <svg viewBox="0 0 34 64" aria-hidden="true">
                 <path d="M17 3C12 20 22 34 17 60M5 47l12 14 11-15" />
               </svg>
@@ -100,11 +99,11 @@ export function Story() {
             <div className="phone-touch" />
           </div>
           <div className="notice">
-            <p className="text-small">{notice.where}</p>
-            <p className="text-[19px] font-bold">{notice.title}</p>
-            <p className="text-base">{notice.text}</p>
+            <p className="text-small">{example.noticeWhere}</p>
+            <p className="text-[19px] font-bold">{example.noticeTitle}</p>
+            <p className="text-base">{example.noticeText}</p>
           </div>
-          <p className="story-note">Exemplo com uma empresa e pessoas fictícias</p>
+          <p className="story-note">{example.note}</p>
         </div>
       </div>
     </section>

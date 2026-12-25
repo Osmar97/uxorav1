@@ -7,6 +7,7 @@ const files = (await readdir("dist", { recursive: true })).filter((f) => f.endsW
 for (const file of files) {
   const html = await readFile(path.join("dist", file), "utf8");
   if (html.includes("data-incomplete")) problems.push(`${file}: the email address is missing`);
+  if (html.includes('id="contacto"') && !html.includes("contact-form")) problems.push(`${file}: the contact form is not connected`);
   if (file !== "404.html" && html.includes('content="noindex"')) problems.push(`${file}: hidden from search engines`);
   if (!html.includes('rel="canonical" href="https://uxora.pt/')) problems.push(`${file}: final address not set`);
   for (const [, pdf] of html.matchAll(/href="(\/[^"]+\.pdf)"/g)) {

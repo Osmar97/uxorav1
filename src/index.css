@@ -25,6 +25,9 @@
   h3 {
     @apply mb-1.5 text-[26px] font-bold leading-[1.1] tracking-[-0.03em];
   }
+  h4 {
+    @apply mb-1 mt-5 font-bold;
+  }
   a {
     @apply underline decoration-1 underline-offset-[5px] hover:decoration-2;
   }
@@ -67,9 +70,20 @@
   }
   .story h1 {
     @apply font-hand font-medium;
+    font-size: clamp(27px, 8vw, 66px);
+    line-height: 1.04;
   }
   .story-open p {
     @apply mt-2.5 max-w-[27em] text-[18px] leading-[1.35];
+  }
+  .story-links {
+    @apply mt-5 flex flex-wrap items-center gap-x-6 gap-y-1 text-[17px] font-semibold;
+  }
+  .story-links a {
+    @apply py-3;
+  }
+  .story-links a:first-child {
+    @apply rounded-control bg-white px-6 py-3.5 text-ink no-underline hover:bg-band;
   }
   .story-text ol {
     @apply mt-8 flex flex-col gap-3;
@@ -151,11 +165,28 @@
     @apply mt-0.5 h-[22px] w-6 shrink-0;
   }
   .tick path,
-  .steps path {
+  .steps path,
+  .more path {
     @apply fill-none stroke-current;
     stroke-width: 2.6;
     stroke-linecap: round;
     stroke-linejoin: round;
+  }
+
+  .more {
+    @apply border-y border-ink;
+  }
+  .more summary {
+    @apply flex cursor-pointer list-none items-center justify-between gap-4 py-3 font-bold;
+  }
+  .more summary::-webkit-details-marker {
+    display: none;
+  }
+  .more summary svg {
+    @apply size-5 shrink-0 transition-transform motion-reduce:transition-none;
+  }
+  .more[open] summary svg {
+    transform: rotate(45deg);
   }
 
   .steps {
@@ -172,13 +203,10 @@
   }
 
   .contact {
-    @apply flex flex-col gap-4 text-[21px] leading-[1.35] md:pt-2;
+    @apply text-[21px] font-bold leading-[1.35];
   }
-  .contact dt {
-    @apply text-small;
-  }
-  .contact dd {
-    @apply font-bold;
+  .contact a {
+    @apply inline-block py-2.5;
   }
 
   .prose-page {
@@ -214,7 +242,7 @@
     align-items: center;
   }
   .story-open p {
-    @apply mt-5 text-[22px];
+    @apply mt-5 text-[21px];
   }
   .notice,
   .story-note {
@@ -261,6 +289,9 @@
   .story-open {
     @apply text-pencil;
   }
+  .story-links a:first-child {
+    @apply bg-ink text-white hover:bg-ink-soft;
+  }
   .story-text li {
     font-size: clamp(30px, 8.7vw, 84px);
   }
@@ -306,7 +337,7 @@
     opacity: 0;
   }
   .phone-hint {
-    @apply absolute inset-x-0 top-[238px] block text-center font-hand text-[30px] font-medium leading-normal text-pencil-soft;
+    @apply absolute inset-x-0 top-[86px] block text-center font-hand text-[30px] font-medium leading-normal text-pencil-soft;
   }
   .phone-hint svg {
     @apply mx-auto mt-2.5 block h-16 w-[34px];
@@ -350,6 +381,12 @@
     .story-text li {
       font-size: 40px;
     }
+    .story h1 {
+      font-size: 27px;
+    }
+    .story-links {
+      @apply mt-1;
+    }
     .story-open,
     .story-text li {
       top: 58%;
@@ -357,5 +394,12 @@
     .story-open p {
       @apply mt-2 text-[17px];
     }
+  }
+}
+
+/* The form is checked and sent by a script. */
+@media (scripting: none) {
+  .contact-form {
+    display: none;
   }
 }
