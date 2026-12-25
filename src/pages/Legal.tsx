@@ -1,5 +1,5 @@
 import { Layout, wrap } from "@/components/Layout";
-import { company, complaintsBook, contact, hasCompanyDetails, photos, privacy, reportPath } from "@/content/site";
+import { company, complaintsBook, contact, photos, privacy, reportPath } from "@/content/site";
 
 const page = `${wrap} prose-page pt-[clamp(18px,4vw,52px)]`;
 
@@ -27,9 +27,9 @@ export function LegalInformation() {
             </div>
           ))}
         </dl>
-        {!(hasCompanyDetails && contact.email) && (
+        {!contact.email && (
           <p data-incomplete="">
-            Este é um endereço provisório. A matrícula, o capital social e o email são acrescentados em breve.
+            Este é um endereço provisório. O email é acrescentado em breve.
           </p>
         )}
         <h2>Exemplos fictícios</h2>
