@@ -100,8 +100,8 @@ export const team = [
 /** Scope of the entry offer. Keep it the same as the written proposal. */
 export const websiteOffer = {
   included: [
-    "Até três páginas em português, para telemóvel e computador",
-    "Páginas legais, além das três",
+    "Cinco páginas em português, para telemóvel e computador",
+    "Páginas legais, além das cinco",
     "Cada pedido registado numa lista e comunicado à sua equipa",
     "Confirmação automática a quem pediu",
     "Uma ronda de correções",
