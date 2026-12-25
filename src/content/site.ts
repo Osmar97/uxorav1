@@ -94,7 +94,6 @@ export const photos = {
 export const team = [
   { name: "Osmar Graça", role: "Fundador, Portugal" },
   { name: "Ismael Gomes Queta", role: "Fundador, Portugal" },
-  { name: "Didier Pieadade", role: "Análise de dados e marketing, Londres" },
 ];
 
 /** Scope of the entry offer. Keep it the same as the written proposal. */

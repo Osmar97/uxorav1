@@ -120,7 +120,7 @@ export function Home() {
               <p>Estamos a começar. Por isso mostramos como trabalhamos, e não resultados de clientes.</p>
             </div>
           </div>
-          <ul className="mt-12 grid gap-x-8 border-y border-line md:grid-cols-3">
+          <ul className="mt-12 grid gap-x-8 border-y border-line md:grid-cols-2">
             {team.map((p) => (
               <li key={p.name} className="border-line py-5 max-md:border-b max-md:last:border-0 md:py-7">
                 <p className="text-[21px] font-bold leading-tight tracking-[-0.02em]">{p.name}</p>
