@@ -1,17 +1,8 @@
+import { changesBetween, withChanges, type Changes } from "@/content/changes";
+import type { Enquiry } from "@/content/enquiry";
 import { texts, type Lang, type Texts } from "@/content/texts";
 
-export interface Enquiry {
-  id: string;
-  /** ISO date. */
-  received: string;
-  name: string;
-  email: string;
-  phone: string;
-  message: string;
-  answered: boolean;
-}
-
-/** What the admin page needs. The preview keeps everything in memory; the real site will use the database. */
+/** What the admin page needs. A call that fails throws. */
 export interface Store {
   enquiries(): Promise<Enquiry[]>;
   setAnswered(id: string, answered: boolean): Promise<void>;
@@ -22,6 +13,7 @@ export interface Store {
 
 const hoursAgo = (hours: number) => new Date(Date.now() - hours * 3_600_000).toISOString();
 
+/** Invented enquiries, kept in memory. */
 export function previewStore(): Store {
   let list: Enquiry[] = [
     {
@@ -31,6 +23,7 @@ export function previewStore(): Store {
       email: "ana@example.com",
       phone: "+351 900 000 001",
       message: "Tenho uma loja de bairro e queria vender online. Podemos falar esta semana?",
+      lang: "pt",
       answered: false,
     },
     {
@@ -40,6 +33,7 @@ export function previewStore(): Store {
       email: "rui@example.com",
       phone: "",
       message: "O nosso site não funciona bem no telemóvel.",
+      lang: "pt",
       answered: false,
     },
     {
@@ -49,6 +43,7 @@ export function previewStore(): Store {
       email: "carla@example.com",
       phone: "+351 900 000 003",
       message: "",
+      lang: "pt",
       answered: true,
     },
   ];
@@ -65,5 +60,28 @@ export function previewStore(): Store {
     saveTexts: async (lang, value) => {
       saved[lang] = structuredClone(value);
     },
+  };
+}
+
+/** Talks to worker/admin.ts, on the same address. */
+export function serverStore(): Store {
+  const call = async (method: string, address: string, body?: unknown) => {
+    const response = await fetch(`/api/${address}`, {
+      method,
+      ...(body !== undefined && { headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }),
+    });
+    if (!response.ok) throw new Error(`${method} ${address}: ${response.status}`);
+    return response;
+  };
+  const read = async (address: string) => (await call("GET", address)).json();
+  return {
+    enquiries: () => read("enquiries"),
+    setAnswered: async (id, answered) => void (await call("PATCH", `enquiries/${id}`, { answered })),
+    remove: async (id) => void (await call("DELETE", `enquiries/${id}`)),
+    async texts() {
+      const saved: Record<Lang, Changes> = await read("texts");
+      return { pt: withChanges(texts.pt, saved.pt), en: withChanges(texts.en, saved.en) };
+    },
+    saveTexts: async (lang, value) => void (await call("PUT", `texts/${lang}`, changesBetween(texts[lang], value))),
   };
 }

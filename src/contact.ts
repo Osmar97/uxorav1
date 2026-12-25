@@ -1,17 +1,13 @@
-/** Checks the contact form, explains what is missing and keeps the enquiry in the database. */
-import { enquiries, preview } from "./content/site";
+/** Checks the contact form, explains what is missing and sends the enquiry to worker/site.ts. */
+import { validEmail } from "./content/enquiry";
+import { preview } from "./content/site";
 
 async function save(enquiry: Record<string, string>) {
-  // The preview has no database: it only shows what the visitor would see.
+  // The preview has no server: it only shows what the visitor would see.
   if (preview) return new Promise((done) => setTimeout(done, 600));
-  const response = await fetch(`${enquiries.url}/rest/v1/enquiries`, {
+  const response = await fetch("/api/enquiries", {
     method: "POST",
-    headers: {
-      apikey: enquiries.key!,
-      Authorization: `Bearer ${enquiries.key}`,
-      "Content-Type": "application/json",
-      Prefer: "return=minimal",
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(enquiry),
     signal: AbortSignal.timeout(15000),
   });
@@ -35,7 +31,7 @@ export function startForm(form: HTMLFormElement) {
   };
   const checks = {
     name: () => check("name", Boolean(input("name").value.trim()), nameError!),
-    email: () => check("email", /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(input("email").value.trim()), emailError!),
+    email: () => check("email", validEmail(input("email").value.trim()), emailError!),
   };
   // Once a mistake has been pointed out, the message goes away as soon as it is corrected.
   for (const name of ["name", "email"] as const) {

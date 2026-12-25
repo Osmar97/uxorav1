@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { buttonVariants } from "@/components/ui/button";
+import type { Enquiry } from "@/content/enquiry";
 import { cn } from "@/lib/utils";
-import type { Enquiry } from "./store";
 
 const day = new Intl.DateTimeFormat("pt-PT", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
 const small = cn(buttonVariants({ size: "sm" }));

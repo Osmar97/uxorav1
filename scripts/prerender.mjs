@@ -8,7 +8,7 @@ import path from "node:path";
 const dist = path.resolve("dist");
 const ssr = path.resolve("dist-ssr");
 const preview = process.env.PREVIEW === "1";
-const { pages, render, site } = await import(path.join(ssr, "entry-server.js"));
+const { pages, render, renderTemplates, site } = await import(path.join(ssr, "entry-server.js"));
 
 const escape = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const template = await readFile(path.join(dist, "index.html"), "utf8");
@@ -26,7 +26,8 @@ const handwriting = font(/^shantell-sans-latin-500-normal.*\.woff2$/);
 const flat = (address) => `${address.replace(/^\/|\/$|\.html$/g, "").replace(/\//g, "-") || "index"}.html`;
 const locale = { pt: "pt-PT", en: "en" };
 
-for (const page of pages) {
+/** The whole document around the body of a page. */
+function finish(page, body) {
   const head = [
     `<title>${escape(page.title)}</title>`,
     `<meta name="description" content="${escape(page.description)}">`,
@@ -52,23 +53,30 @@ for (const page of pages) {
   }
   if (!site.launched || page.path === "/404.html") head.push(`<meta name="robots" content="noindex">`);
 
-  let html = template.replace('lang="pt-PT"', `lang="${locale[page.lang]}"`).replace("<!--head-->", () => head.join("\n    ")).replace("<!--app-->", () => render(page));
+  let html = template.replace('lang="pt-PT"', `lang="${locale[page.lang]}"`).replace("<!--head-->", () => head.join("\n    ")).replace("<!--app-->", () => body);
   // Only the homepages need the script.
   if (!page.home) html = html.replace(/\s*<script type="module"[^>]*><\/script>/, "");
 
-  let file = page.path.endsWith("/") ? `${page.path}index.html` : page.path;
-  if (preview) {
-    file = flat(page.path);
-    html = html
-      .replace(/href="(\/[^"#]*)(#[^"]*)?"/g, (link, target, hash = "") =>
-        pages.some((p) => p.path === target) ? `href="${target === page.path && hash ? hash : flat(target) + hash}"` : link,
-      )
-      .replace(/(href|src)="\/(?=\w)/g, '$1="./');
-  } else {
-    html = html.replace(/(href|src)="\.\//g, '$1="/');
-  }
+  if (!preview) return html.replace(/(href|src)="\.\//g, '$1="/');
+  return html
+    .replace(/href="(\/[^"#]*)(#[^"]*)?"/g, (link, target, hash = "") =>
+      pages.some((p) => p.path === target) ? `href="${target === page.path && hash ? hash : flat(target) + hash}"` : link,
+    )
+    .replace(/(href|src)="\/(?=\w)/g, '$1="./');
+}
+
+for (const page of pages) {
+  const file = preview ? flat(page.path) : page.path.endsWith("/") ? `${page.path}index.html` : page.path;
   await mkdir(path.dirname(path.join(dist, file)), { recursive: true });
-  await writeFile(path.join(dist, file), html);
+  await writeFile(path.join(dist, file), finish(page, render(page)));
+}
+if (process.env.VITE_CLOUDFLARE === "1") {
+  const templates = {};
+  renderTemplates((page, body) => {
+    if (page.versions) templates[page.path] = { lang: page.lang, html: finish(page, body) };
+  });
+  await mkdir("dist-worker", { recursive: true });
+  await writeFile("dist-worker/templates.json", JSON.stringify(templates));
 }
 await rm(ssr, { recursive: true, force: true });
 console.log(`Wrote ${pages.length} pages${preview ? " for preview" : ""}.`);

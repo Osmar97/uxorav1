@@ -6,7 +6,7 @@ const reach = {
   en: contact.email ? `by email: ${contact.email}` : `by phone: ${contact.phone}`,
 };
 
-/** Privacy page, as heading and paragraph. Add the mailbox and database providers when they start being used. */
+/** Privacy page, as heading and paragraph. Add the mailbox provider when it starts being used. */
 export const privacy = {
   pt: {
     title: "Privacidade",
@@ -23,7 +23,7 @@ export const privacy = {
       ],
       [
         "Quem mais tem acesso",
-        "Estes prestadores tratam dados por nossa conta: Vercel Inc., Estados Unidos (alojamento do site). O alojamento regista dados técnicos, como o endereço IP, para entregar as páginas e proteger o serviço. Se nos escrever por WhatsApp, aplicam-se também as regras de privacidade do WhatsApp. Não vendemos dados.",
+        `Estes prestadores tratam dados por nossa conta: ${showForm ? "Cloudflare, Inc., Estados Unidos (alojamento do site e pedidos do formulário, guardados na União Europeia)" : "Vercel Inc., Estados Unidos (alojamento do site)"}. O alojamento regista dados técnicos, como o endereço IP, para entregar as páginas e proteger o serviço. Se nos escrever por WhatsApp, aplicam-se também as regras de privacidade do WhatsApp. Não vendemos dados.`,
       ],
     ],
     rightsTitle: "Os seus direitos",
@@ -46,7 +46,7 @@ export const privacy = {
       ],
       [
         "Who else has access",
-        "These providers process data for us: Vercel Inc., United States (website hosting). The hosting records technical data, such as the IP address, to deliver the pages and protect the service. If you write to us on WhatsApp, its own privacy rules also apply. We do not sell data.",
+        `These providers process data for us: ${showForm ? "Cloudflare, Inc., United States (website hosting and form enquiries, kept in the European Union)" : "Vercel Inc., United States (website hosting)"}. The hosting records technical data, such as the IP address, to deliver the pages and protect the service. If you write to us on WhatsApp, its own privacy rules also apply. We do not sell data.`,
       ],
     ],
     rightsTitle: "Your rights",

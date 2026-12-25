@@ -1,0 +1,12 @@
+{
+  // The admin page. In the Cloudflare dashboard it must be protected by Access, for all traffic.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "uxora-admin",
+  "main": "worker/admin.ts",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "npm run build:admin" },
+  "preview_urls": false,
+  "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Store", "script_name": "uxora" }] },
+  // Every night, deletes the enquiries older than 12 months.
+  "triggers": { "crons": ["15 3 * * *"] }
+}

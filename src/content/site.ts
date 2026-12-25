@@ -36,13 +36,8 @@ export const contact = {
   email: mailbox.works || preview ? mailbox.address : null,
 };
 
-/** The database that keeps the enquiries. Both values are public by design; the access rules protect the data. */
-export const enquiries = {
-  url: null as string | null,
-  key: null as string | null,
-};
-/** The form is only shown where an enquiry can be kept, or in the preview. */
-export const showForm = preview || Boolean(enquiries.url && enquiries.key);
+/** True only in `npm run build:cloudflare`. The form needs the Worker in worker/site.ts, which keeps the enquiries. */
+export const showForm = preview || import.meta.env.VITE_CLOUDFLARE === "1";
 
 export const complaintsBook = "https://www.livroreclamacoes.pt/";
 
