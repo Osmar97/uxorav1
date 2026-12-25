@@ -1,115 +1,361 @@
+@import "@fontsource-variable/schibsted-grotesk/wght.css";
+@import "@fontsource/shantell-sans/latin-500.css";
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. */
-
 @layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-
-  body {
-    @apply bg-background text-foreground;
-    font-family: 'Inter', sans-serif;
-  }
-
   html {
-    scroll-behavior: smooth;
+    scroll-padding-top: 66px;
+  }
+  body {
+    @apply flex min-h-screen flex-col bg-paper font-sans text-[17px] leading-[1.5] text-ink;
+  }
+  h1,
+  h2 {
+    @apply font-bold;
+    text-wrap: balance;
+  }
+  h2 {
+    font-size: clamp(42px, 6.2vw, 88px);
+    line-height: 0.97;
+    letter-spacing: -0.048em;
+  }
+  h3 {
+    @apply mb-1.5 text-[26px] font-bold leading-[1.1] tracking-[-0.03em];
+  }
+  a {
+    @apply underline decoration-1 underline-offset-[5px] hover:decoration-2;
+  }
+  :focus-visible {
+    @apply rounded-[4px] outline outline-[3px] outline-offset-[3px] outline-current;
+  }
+  main {
+    @apply flex-1;
+  }
+  main:focus {
+    outline: none;
   }
 }
 
-@layer utilities {
-  .animate-fade-in {
-    animation: fade-in 0.8s ease-out;
+@layer components {
+  .skip-link {
+    @apply absolute left-2 top-2 z-30 -translate-y-24 rounded-control bg-ink px-5 py-3 font-semibold text-white focus:translate-y-0;
+  }
+
+  .site-header {
+    @apply sticky top-0 z-20 bg-paper text-ink;
+  }
+
+  /* The opening as a plain section: the heading, the four steps and the finished phone. */
+  .story {
+    @apply bg-ink text-white;
+  }
+  .story-stage {
+    @apply mx-auto grid max-w-[1280px] justify-items-center gap-10 px-6 py-16;
+  }
+  .story-text {
+    @apply w-full;
+  }
+  .story h1,
+  .story-text li {
+    font-size: clamp(28px, 8.7vw, 84px);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+  .story h1 {
+    @apply font-hand font-medium;
+  }
+  .story-open p {
+    @apply mt-2.5 max-w-[27em] text-[18px] leading-[1.35];
+  }
+  .story-text ol {
+    @apply mt-8 flex flex-col gap-3;
+  }
+  .story-text li {
+    @apply text-[24px] font-bold;
+  }
+  .phone {
+    @apply relative h-[600px] w-[300px];
+  }
+  .phone-body {
+    @apply absolute inset-0 rounded-[46px] bg-[#0B0C0E];
+    box-shadow:
+      0 0 0 1.5px #5b6068,
+      0 40px 60px -30px rgb(0 0 0 / 0.6);
+  }
+  .phone-screen {
+    @apply absolute inset-2.5 overflow-hidden rounded-[37px] text-ink;
+  }
+  .phone-screen > * {
+    @apply absolute;
+  }
+  .phone-page {
+    @apply inset-0 bg-white;
+  }
+  .p-name {
+    @apply left-[18px] top-5 text-[20px] font-extrabold leading-normal tracking-[-0.03em];
+  }
+  .p-menu {
+    @apply right-[18px] top-[27px] h-3 w-[22px] border-y-[2.5px] border-ink;
+  }
+  .p-photo {
+    @apply inset-x-0 top-[62px] h-[212px];
+  }
+  .p-photo img,
+  .reveal img {
+    @apply absolute inset-0 size-full object-cover;
+  }
+  .p-title {
+    @apply left-[18px] right-3.5 top-[294px] text-[33px] font-extrabold leading-none tracking-[-0.045em];
+  }
+  .p-text {
+    @apply inset-x-[18px] top-[374px] text-base leading-[1.4];
+  }
+  .p-button {
+    @apply inset-x-[18px] top-[436px] grid h-[54px] place-items-center rounded-control bg-ink font-bold text-white;
+  }
+  .p-button span {
+    grid-area: 1 / 1;
+  }
+  .p-button span:first-child {
+    opacity: 0;
+  }
+  .p-foot {
+    @apply left-[18px] top-[514px] text-[14px] text-[#555b63];
+  }
+  .phone-drawing,
+  .phone-hint,
+  .phone-touch,
+  .story-dark {
+    display: none;
+  }
+  .notice {
+    @apply z-[5] -mt-[110px] w-full self-start max-w-[350px] rounded-[20px] bg-mist px-[18px] py-4 leading-[1.35] text-ink;
+    box-shadow: 0 24px 44px -18px rgb(0 0 0 / 0.7);
+  }
+  .story-note {
+    @apply text-center text-[14px];
+  }
+
+  .reveal {
+    @apply relative aspect-[3/2] overflow-hidden rounded-card bg-paper;
+  }
+
+  .tick {
+    @apply flex gap-3.5 border-t border-line py-3;
+  }
+  .tick svg {
+    @apply mt-0.5 h-[22px] w-6 shrink-0;
+  }
+  .tick path,
+  .steps path {
+    @apply fill-none stroke-current;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .steps {
+    @apply mt-10 grid gap-x-8 gap-y-8 md:mt-14 lg:grid-cols-5;
+  }
+  .steps li {
+    @apply flex gap-5 lg:block;
+  }
+  .steps span {
+    @apply relative grid size-14 shrink-0 place-items-center font-hand text-[26px] font-medium leading-none lg:mb-5;
+  }
+  .steps svg {
+    @apply absolute inset-0 size-full;
+  }
+
+  .contact {
+    @apply flex flex-col gap-4 text-[21px] leading-[1.35] md:pt-2;
+  }
+  .contact dt {
+    @apply text-small;
+  }
+  .contact dd {
+    @apply font-bold;
+  }
+
+  .prose-page {
+    @apply flex flex-col gap-3.5 pb-24;
+  }
+  .prose-page > p,
+  .prose-page > dl {
+    @apply max-w-[36em];
+  }
+  .prose-page h1 {
+    @apply mb-3;
+    font-size: clamp(38px, 5.4vw, 72px);
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+  .prose-page h2 {
+    @apply mt-6 text-[25px] leading-tight tracking-[-0.025em];
+  }
+  .facts > div {
+    @apply border-b border-line py-3 sm:grid sm:grid-cols-2 sm:gap-6;
+  }
+  .facts dt {
+    @apply text-soft;
+  }
+  .facts dd {
+    @apply font-semibold;
+  }
+}
+
+@media (min-width: 900px), (orientation: landscape) and (max-height: 500px) {
+  .story-stage {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .story-open p {
+    @apply mt-5 text-[22px];
+  }
+  .notice,
+  .story-note {
+    grid-column: 2;
+  }
+}
+
+/* The opening played by src/story.ts. Its first frame is set here, so nothing jumps when the script starts. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .site-header[data-tone="paper"],
+  .site-header[data-tone="dark"] {
+    @apply bg-transparent;
+  }
+  .site-header[data-tone="dark"] {
+    @apply text-white;
+  }
+  .site-header:has(+ main > .story) {
+    margin-bottom: -66px;
+  }
+  .story {
+    @apply bg-paper;
+    height: 620svh;
+  }
+  /* Taller than the stage, so the background also fills the space that a phone's address bar frees while scrolling. */
+  .story-pin {
+    @apply sticky top-0 h-lvh overflow-hidden;
+    background: radial-gradient(theme("colors.paper.dot") 1.1px, transparent 1.3px) 0 0 / 24px 24px;
+  }
+  .story-dark {
+    @apply absolute inset-0 block bg-ink;
+    clip-path: circle(0);
+  }
+  .story-stage {
+    @apply relative block h-svh max-w-none p-0;
+  }
+  .story-text > *,
+  .story-text ol {
+    @apply static m-0;
+  }
+  .story-open,
+  .story-text li {
+    @apply absolute inset-x-6 top-[72px] z-[3];
+  }
+  .story-open {
+    @apply text-pencil;
+  }
+  .story-text li {
+    font-size: clamp(30px, 8.7vw, 84px);
+  }
+  .story-text li:first-child {
+    @apply font-hand font-medium text-pencil;
+  }
+  .story-text li,
+  .story-note,
+  .notice,
+  .phone-body,
+  .phone-screen > :not(.p-photo),
+  .p-photo img {
+    opacity: 0;
+  }
+  .p-button span:first-child {
+    opacity: 1;
+  }
+  .p-button span:last-child {
+    opacity: 0;
+  }
+  .p-photo img:last-child {
+    opacity: 1;
+    clip-path: inset(0 0 100% 0);
+  }
+  .phone {
+    @apply absolute left-1/2 top-44 z-[2];
+    transform-origin: 50% 0;
+    transform: translateX(-50%) scale(0.75) rotate(-1.6deg);
+  }
+  .phone-drawing {
+    @apply absolute inset-0 block size-full overflow-visible;
+  }
+  .phone-drawing path,
+  .phone-hint path {
+    @apply fill-none stroke-pencil;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .phone-drawing path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  .phone-hint {
+    @apply absolute inset-x-0 top-[238px] block text-center font-hand text-[30px] font-medium leading-normal text-pencil-soft;
+  }
+  .phone-hint svg {
+    @apply mx-auto mt-2.5 block h-16 w-[34px];
+  }
+  .phone-hint path {
+    stroke: currentColor;
+  }
+  .phone-touch {
+    @apply absolute left-[150px] top-[473px] -m-8 block size-16 rounded-full border-2 border-white bg-white/40 opacity-0;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25);
+  }
+  .notice {
+    @apply absolute left-1/2 m-0 w-[min(350px,calc(100%-32px))] max-w-none;
+  }
+  .story-note {
+    @apply absolute inset-x-0 bottom-2 z-[4] m-0;
+  }
+  .reveal img:last-child {
+    clip-path: inset(0 calc(100% - var(--revealed, 0%)) 0 0);
+  }
+
+  @media (min-width: 900px), (orientation: landscape) and (max-height: 500px) {
+    .story-open,
+    .story-text li {
+      left: max(24px, calc((100vw - 1232px) / 2));
+      right: 46%;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .phone,
+    .notice {
+      left: 72%;
+    }
+    .story-note {
+      left: 44%;
+    }
+  }
+  /* A phone held sideways has little height. */
+  @media (orientation: landscape) and (max-height: 500px) {
+    .story h1,
+    .story-text li {
+      font-size: 40px;
+    }
+    .story-open,
+    .story-text li {
+      top: 58%;
+    }
+    .story-open p {
+      @apply mt-2 text-[17px];
+    }
   }
 }
