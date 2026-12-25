@@ -10,7 +10,7 @@ const reach = {
 export const privacy = {
   pt: {
     title: "Privacidade",
-    intro: `Este site não usa cookies e não faz análise de visitas. Só tratamos os dados que nos enviar${showForm ? " pelo formulário," : ""} por email ou por WhatsApp.`,
+    intro: `Este site não usa cookies e não faz análise de visitas. Só tratamos os dados que nos enviar${showForm ? " pelo formulário," : ""} por ${contact.email ? "email" : "telefone"} ou por WhatsApp.`,
     sections: [
       ["Quem trata os dados", `O responsável pelo tratamento é ${company.name} Pode contactar-nos ${reach.pt}.`],
       [
@@ -33,7 +33,7 @@ export const privacy = {
   },
   en: {
     title: "Privacy",
-    intro: `This site uses no cookies and does not track visits. We only process the data you send us${showForm ? " by form," : ""} by email or by WhatsApp.`,
+    intro: `This site uses no cookies and does not track visits. We only process the data you send us${showForm ? " by form," : ""} by ${contact.email ? "email" : "phone"} or by WhatsApp.`,
     sections: [
       ["Who is responsible", `${company.name} is responsible for your data. You can contact us ${reach.en}.`],
       [

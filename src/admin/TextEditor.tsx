@@ -22,6 +22,7 @@ const labels: Record<string, string> = {
   title: "Título",
   text: "Texto",
   description: "Descrição",
+  noForm: "Texto enquanto não há formulário",
   button: "Botão",
   link: "Ligação",
   steps: "Passo",

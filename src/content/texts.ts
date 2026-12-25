@@ -142,6 +142,8 @@ export const pt = {
   contact: {
     title: "Vamos falar do seu projeto",
     text: "Deixe o seu nome e os seus contactos. Enviamos-lhe uma mensagem para marcar uma primeira conversa, gratuita e sem compromisso.",
+    /** In place of `text` while there is no form. */
+    noForm: "Envie-nos uma mensagem e diga o que gostava de melhorar. A primeira conversa é gratuita e sem compromisso.",
     name: "Nome",
     email: "Email",
     phone: "Telefone (opcional)",
@@ -304,6 +306,7 @@ export const en: Texts = {
   contact: {
     title: "Let's talk about your project",
     text: "Leave your name and contact details. We will send you a message to arrange a first conversation, free and without obligation.",
+    noForm: "Send us a message and tell us what you would like to improve. The first conversation is free and without obligation.",
     name: "Name",
     email: "Email",
     phone: "Phone (optional)",

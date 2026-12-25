@@ -158,12 +158,12 @@ export function Home({ lang }: { lang: Lang }) {
         <div className={`${wrap} ${twoColumns} items-start gap-y-10`}>
           <div>
             <h2>{t.contact.title}</h2>
-            <p className="mt-5 max-w-[27em] text-lead">{t.contact.text}</p>
+            <p className="mt-5 max-w-[27em] text-lead">{showForm ? t.contact.text : t.contact.noForm}</p>
           </div>
           <div>
             {showForm && <ContactForm t={t.contact} lang={lang} />}
             <div className={showForm ? "mt-9" : ""}>
-              <h3>{t.contact.direct}</h3>
+              {showForm && <h3>{t.contact.direct}</h3>}
               <ul className="contact">
                 {contact.email && (
                   <li>
