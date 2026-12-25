@@ -6,9 +6,11 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build:cloudflare": "VITE_CLOUDFLARE=1 npm run build",
+    "build:admin": "ADMIN=1 vite build && node scripts/pack-admin.mjs",
     "build:preview": "PREVIEW=1 VITE_PREVIEW=1 npm run build",
     "check:launch": "node scripts/check-launch.mjs",
-    "typecheck": "tsc -p tsconfig.app.json",
+    "typecheck": "tsc -p tsconfig.app.json && tsc -p tsconfig.worker.json",
     "lint": "eslint .",
     "preview": "vite preview"
   },
@@ -16,7 +18,6 @@
     "@fontsource-variable/schibsted-grotesk": "^5.3.1",
     "@fontsource/shantell-sans": "^5.3.1",
     "@radix-ui/react-slot": "^1.1.0",
-    "@supabase/supabase-js": "2.121.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "react": "^18.3.1",
@@ -24,6 +25,7 @@
     "tailwind-merge": "^2.5.2"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "5.20261223.1",
     "@eslint/js": "^9.9.0",
     "@types/node": "^22.5.5",
     "@types/react": "^18.3.3",
@@ -38,6 +40,7 @@
     "tailwindcss": "^3.4.11",
     "typescript": "^5.5.3",
     "typescript-eslint": "^8.0.1",
-    "vite": "^6.4.6"
+    "vite": "^6.4.6",
+    "wrangler": "4.177.0"
   }
 }

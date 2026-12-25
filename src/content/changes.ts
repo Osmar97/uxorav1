@@ -25,6 +25,26 @@ export const withChanges = (original: Texts, changes: Changes) =>
     return typeof text === "string" && text.trim() ? withText(texts, path, text) : texts;
   }, original);
 
+/** The changes sent by the admin page, if every one is a text for a place that exists. */
+export function readChanges(original: Texts, value: unknown): Changes | null {
+  if (typeof value !== "object" || value === null) return null;
+  const places = new Set(leaves(original).map(([path]) => path.join(".")));
+  const fits = ([place, text]: [string, unknown]) => places.has(place) && typeof text === "string" && text.trim() !== "" && text.length <= 5000;
+  return Object.entries(value).every(fits) ? (value as Changes) : null;
+}
+
+// A template is a finished page with marks where the texts go, so the server can put in the current ones.
+const START = "\uE000";
+const END = "\uE001";
+export const textsAsMarks = (original: Texts) =>
+  leaves(original).reduce((texts, [path]) => withText(texts, path, START + path.join(".") + END), original);
+
+const escapes: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#x27;" };
+export function fillTemplate(html: string, texts: Texts) {
+  const byPlace = new Map(leaves(texts).map(([path, text]) => [path.join("."), text]));
+  return html.replace(new RegExp(`${START}([^${END}]+)${END}`, "g"), (_, place) => byPlace.get(place)!.replace(/[&<>"']/g, (c) => escapes[c]));
+}
+
 /** Only what differs from the original, so later corrections in the code still reach the other texts. */
 export function changesBetween(original: Texts, edited: Texts): Changes {
   const before = new Map(leaves(original).map(([path, text]) => [path.join("."), text]));

@@ -91,7 +91,7 @@ export function TextEditor({ texts, onSave }: Props) {
     if (state === "failed") return "Não foi possível guardar. Tente novamente.";
     if (empty) return "Há um texto vazio.";
     if (changed.length) return "Tem alterações por guardar.";
-    if (state === "saved") return preview ? "Alterações guardadas." : "Guardado. O site mostra as alterações dentro de minutos.";
+    if (state === "saved") return preview ? "Alterações guardadas." : "Guardado. O site já mostra as alterações.";
     return "Sem alterações.";
   };
 

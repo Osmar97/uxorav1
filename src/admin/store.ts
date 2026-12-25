@@ -1,17 +1,6 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
-import { changesBetween, withChanges } from "@/content/changes";
+import { changesBetween, withChanges, type Changes } from "@/content/changes";
+import type { Enquiry } from "@/content/enquiry";
 import { texts, type Lang, type Texts } from "@/content/texts";
-
-export interface Enquiry {
-  id: string;
-  /** ISO date. */
-  received: string;
-  name: string;
-  email: string;
-  phone: string;
-  message: string;
-  answered: boolean;
-}
 
 /** What the admin page needs. A call that fails throws. */
 export interface Store {
@@ -34,6 +23,7 @@ export function previewStore(): Store {
       email: "ana@example.com",
       phone: "+351 900 000 001",
       message: "Tenho uma loja de bairro e queria vender online. Podemos falar esta semana?",
+      lang: "pt",
       answered: false,
     },
     {
@@ -43,6 +33,7 @@ export function previewStore(): Store {
       email: "rui@example.com",
       phone: "",
       message: "O nosso site não funciona bem no telemóvel.",
+      lang: "pt",
       answered: false,
     },
     {
@@ -52,6 +43,7 @@ export function previewStore(): Store {
       email: "carla@example.com",
       phone: "+351 900 000 003",
       message: "",
+      lang: "pt",
       answered: true,
     },
   ];
@@ -71,27 +63,25 @@ export function previewStore(): Store {
   };
 }
 
-export function databaseStore(client: SupabaseClient): Store {
-  const enquiries = () => client.from("enquiries");
+/** Talks to worker/admin.ts, on the same address. */
+export function serverStore(): Store {
+  const call = async (method: string, address: string, body?: unknown) => {
+    const response = await fetch(`/api/${address}`, {
+      method,
+      ...(body !== undefined && { headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }),
+    });
+    if (!response.ok) throw new Error(`${method} ${address}: ${response.status}`);
+    return response;
+  };
+  const read = async (address: string) => (await call("GET", address)).json();
   return {
-    async enquiries() {
-      const { data } = await enquiries().select().order("received", { ascending: false }).throwOnError();
-      return data as Enquiry[];
-    },
-    async setAnswered(id, answered) {
-      await enquiries().update({ answered }).eq("id", id).throwOnError();
-    },
-    async remove(id) {
-      await enquiries().delete().eq("id", id).throwOnError();
-    },
+    enquiries: () => read("enquiries"),
+    setAnswered: async (id, answered) => void (await call("PATCH", `enquiries/${id}`, { answered })),
+    remove: async (id) => void (await call("DELETE", `enquiries/${id}`)),
     async texts() {
-      const { data } = await client.from("site_texts").select("lang, changes").throwOnError();
-      const saved = Object.fromEntries(data.map((row) => [row.lang, row.changes]));
-      return { pt: withChanges(texts.pt, saved.pt ?? {}), en: withChanges(texts.en, saved.en ?? {}) };
+      const saved: Record<Lang, Changes> = await read("texts");
+      return { pt: withChanges(texts.pt, saved.pt), en: withChanges(texts.en, saved.en) };
     },
-    async saveTexts(lang, value) {
-      const row = { lang, changes: changesBetween(texts[lang], value), saved: new Date().toISOString() };
-      await client.from("site_texts").upsert(row).throwOnError();
-    },
+    saveTexts: async (lang, value) => void (await call("PUT", `texts/${lang}`, changesBetween(texts[lang], value))),
   };
 }

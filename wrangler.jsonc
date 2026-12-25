@@ -1,0 +1,17 @@
+{
+  // The public site. The admin page is in wrangler.admin.jsonc and uses the database of this one, so this one is deployed first.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "uxora",
+  "main": "worker/site.ts",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "npm run build:cloudflare" },
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/*", "!/assets/*", "!/fotos/*"]
+  },
+  "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Store" }] },
+  // Never remove or rename the class: Cloudflare would delete the enquiries.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }]
+}

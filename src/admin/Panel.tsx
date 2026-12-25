@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
+import type { Enquiry } from "@/content/enquiry";
 import type { Lang, Texts } from "@/content/texts";
 import { cn } from "@/lib/utils";
 import { Enquiries } from "./Enquiries";
-import type { Enquiry, Store } from "./store";
+import type { Store } from "./store";
 import { TextEditor } from "./TextEditor";
 
 const tabs = { enquiries: "Pedidos", texts: "Textos" };
@@ -51,7 +52,7 @@ export function Panel({ store }: { store: Store }) {
         ))}
       </nav>
       <p role="alert" className="mt-6 font-semibold empty:hidden">
-        {failed && "Não foi possível falar com a base de dados. Verifique a ligação e abra a página outra vez."}
+        {failed && "Não foi possível falar com o servidor. Verifique a ligação e abra a página outra vez."}
       </p>
       {tab === "enquiries" && list && (
         <Enquiries

@@ -1,4 +1,3 @@
-import { database } from "./database";
 import type { Lang } from "./texts";
 
 /**
@@ -37,8 +36,8 @@ export const contact = {
   email: mailbox.works || preview ? mailbox.address : null,
 };
 
-/** The form is only shown where an enquiry can be kept, or in the preview. */
-export const showForm = preview || Boolean(database.url);
+/** True only in `npm run build:cloudflare`. The form needs the Worker in worker/site.ts, which keeps the enquiries. */
+export const showForm = preview || import.meta.env.VITE_CLOUDFLARE === "1";
 
 export const complaintsBook = "https://www.livroreclamacoes.pt/";
 

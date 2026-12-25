@@ -10,6 +10,9 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+dist-admin
+dist-worker
+.wrangler
 *.local
 
 # Editor directories and files

@@ -1,7 +1,6 @@
 import type { ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { withChanges, type Changes } from "@/content/changes";
-import { database } from "@/content/database";
+import { textsAsMarks } from "@/content/changes";
 import { legal, privacy } from "@/content/legal";
 import { paths, type PageName } from "@/content/paths";
 import { site } from "@/content/site";
@@ -9,17 +8,7 @@ import { texts, type Lang } from "@/content/texts";
 import { Home } from "@/pages/Home";
 import { LegalInformation, NotFound, Privacy } from "@/pages/Legal";
 
-export { database, site };
-
-/** Puts the texts changed in the admin page in place. A failure stops the build, and the last version stays online. */
-export async function loadSavedTexts() {
-  if (!database.url) return;
-  const response = await fetch(`${database.url}/rest/v1/site_texts?select=lang,changes`, { headers: { apikey: database.key } });
-  if (!response.ok) throw new Error(`Texts not loaded: ${response.status}`);
-  for (const row of (await response.json()) as { lang: Lang; changes: Changes }[]) {
-    texts[row.lang] = withChanges(texts[row.lang], row.changes);
-  }
-}
+export { site };
 
 interface Page {
   path: string;
@@ -43,8 +32,7 @@ const page = (name: PageName, lang: Lang, title: string, description: string, el
   element,
 });
 
-/** Call after loadSavedTexts. */
-export const pages = (): Page[] => [
+const listPages = (): Page[] => [
   ...(["pt", "en"] as const).flatMap((lang) => [
     page("home", lang, texts[lang].search.title, texts[lang].search.description, <Home lang={lang} />),
     page("legal", lang, `${legal[lang].title} | UXORA`, `${legal[lang].intro} Caminhos Obstinados Lda.`, <LegalInformation lang={lang} />),
@@ -60,3 +48,13 @@ export const pages = (): Page[] => [
 ];
 
 export const render = (page: Page) => renderToStaticMarkup(page.element);
+
+export const pages = listPages();
+
+/** The same pages with marks in place of the texts, for worker/site.ts. */
+export function renderTemplates(write: (page: Page, body: string) => void) {
+  const original = { ...texts };
+  for (const lang of ["pt", "en"] as const) texts[lang] = textsAsMarks(original[lang]);
+  for (const page of listPages()) write(page, render(page));
+  Object.assign(texts, original);
+}

@@ -10,6 +10,8 @@ A homepage and two legal pages, in Portuguese (`/`) and English (`/en/`). React,
 | `npm run dev` | Starts Vite. The pages are written at build time, so use `npm run build` and `npm run preview` to see them |
 | `npm run build` | Writes the finished site to `dist/` |
 | `npm run build:preview` | A private version that opens from any folder. It also shows the contact form, the email address and the admin page (`admin.html`), with nothing sent or saved |
+| `npm run build:cloudflare` | The site for Cloudflare, with the contact form. `wrangler deploy` runs it by itself |
+| `npm run build:admin` | The admin page for Cloudflare. `wrangler deploy -c wrangler.admin.jsonc` runs it by itself |
 | `npm run check:launch` | After a build, lists everything still missing before the final address |
 | `npm run typecheck`, `npm run lint` | Code checks |
 
@@ -19,26 +21,41 @@ A homepage and two legal pages, in Portuguese (`/`) and English (`/en/`). React,
 - `src/content/site.ts`: facts, not texts: company details, contacts, team and photographs. The pages leave out what is missing.
 - `src/content/paths.ts`: the address of each page in each language.
 - `src/pages/`: the pages.
-- `src/components/ContactForm.tsx` and `src/contact.ts`: the contact form. It stays off the site until `src/content/database.ts` is filled in.
-- `src/admin/`: the admin page (enquiries and texts), at `/admin/` once there is a database. `store.ts` talks to the database, or keeps invented enquiries in memory in the preview.
+- `src/components/ContactForm.tsx` and `src/contact.ts`: the contact form. It is only in the Cloudflare build and in the preview.
+- `src/admin/`: the admin page (enquiries and texts). `store.ts` talks to `worker/admin.ts`, or keeps invented enquiries in memory in the preview.
 - `src/content/changes.ts`: how texts changed in the admin page replace the ones in the code.
-- `database/setup.sql`: the tables and access rules of the database.
+- `worker/`: what runs on Cloudflare. `site.ts` serves the site and receives enquiries, `admin.ts` serves the admin page, `store.ts` is the database.
+- `wrangler.jsonc` and `wrangler.admin.jsonc`: the settings of those two Workers.
 - `src/components/Story.tsx` and `src/story.ts`: the opening, where a drawn phone becomes a real site as the page scrolls. Without JavaScript, or when the visitor prefers less motion, it is a plain section with the finished phone.
 - `public/fotos/`: photographs under CC BY 2.0 and their pencil versions. The credits in `src/content/site.ts` appear on the legal page and must stay there.
 - `tailwind.config.ts` and `src/index.css`: colours and type.
-- `vercel.json` and `public/_headers`: the same security headers, for Vercel and for Cloudflare. Change both.
-- `supabase/`: functions and database rules of the 2025 site, not of the current database. The current site does not use them. Do not reuse them without the fixes in the security audit.
+- `vercel.json` and `public/_headers`: the security headers, for Vercel and for Cloudflare. Change both. Only Cloudflare's has `connect-src 'self'`, which the form needs.
+- `supabase/`: functions and database rules of the 2025 site. The current site does not use them. Do not reuse them without the fixes in the security audit.
 
-## Database
+## Cloudflare: form and admin page
 
-The form and the admin page use a new Supabase project in the company's own account, never the one from 2025.
+Two Workers come from this repository:
 
-1. Create the project in an EU region. In Authentication, add one user (the administrator) and turn off new sign-ups.
-2. Run `database/setup.sql` once in the SQL Editor.
-3. Put the project address and the publishable key in `src/content/database.ts`, and add `connect-src` with the same address to `vercel.json` and `public/_headers`. The build stops if this is missing.
-4. To show changed texts without a new push, create a deploy hook for `main` at the host and save its address with the `insert` at the end of `setup.sql`. The address works like a password, so keep it out of the code.
+- `uxora` is the public site. It keeps enquiries and changed texts in a Durable Object, a small database that Cloudflare creates with the first deploy and stores in the European Union.
+- `uxora-admin` is the admin page. It has no password of its own: Cloudflare Access must protect the whole Worker. Until Access is on, it answers 403 to everyone.
 
-If the database can't be reached during a build, the build stops and the last version stays online. If it can't be reached by a visitor, the form says so and points to WhatsApp. Free Supabase projects pause after about a week without activity.
+To set them up, in this order:
+
+1. In Cloudflare, turn on Zero Trust with the free plan.
+2. In Workers & Pages, create an application from this repository, named `uxora`. Keep the deploy command `npx wrangler deploy` and leave the build command empty.
+3. Create a second one from the same repository, named `uxora-admin`, with the deploy command `npx wrangler deploy -c wrangler.admin.jsonc`.
+4. In `uxora-admin`, open the Access tab, protect all traffic and allow only the administrator's email address or the members of the Cloudflare account.
+
+After that, every push to `main` updates both. Good to know:
+
+- Changed texts show on the site at once, without a new deploy. A text that is changed in the code later stays as the admin page has it, until it is changed there too.
+- If the database fails, the site shows the texts from the code, and the form says it failed and points to WhatsApp.
+- The form accepts at most 30 enquiries an hour. Enquiries are deleted after 12 months, every night.
+- On the free plan, Cloudflare counts 100,000 requests a day for each kind of use and stops answering above that until midnight UTC.
+- Never rename or remove the `Store` class or its migration. Cloudflare would delete the enquiries.
+- `wrangler dev` needs `.jurisdiction("eu")` taken out of `worker/store.ts` while testing, because the local version doesn't support it.
+
+The Vercel copy has no form, no admin page and none of the changed texts.
 
 ## Addresses
 
@@ -46,8 +63,8 @@ The site is live at `https://uxorav1.vercel.app`, a temporary address. Vercel pu
 
 The final address is `https://uxora.pt`, registered at dominios.pt. To move there:
 
-1. In `src/content/site.ts`, fill in every `null`, set `mailbox.works` to `true` once geral@uxora.pt receives email, set `url` to `https://uxora.pt` and `launched` to `true`. The form needs the steps in "Database".
+1. In `src/content/site.ts`, fill in every `null`, set `mailbox.works` to `true` once geral@uxora.pt receives email, set `url` to `https://uxora.pt` and `launched` to `true`. 
 2. `npm run build && npm run check:launch` must pass.
-3. Connect the domain to the host. Vercel's free plan does not allow commercial use, so the proposed host is Cloudflare's free plan. It needs the domain's name servers to point to Cloudflare, because the site uses the address without `www`. At dominios.pt they are under Domínios, Gerir domínio, Gestão de Nameservers. If DNSSEC is on there, turn it off first. The mailbox is at dominios.pt, so copy its DNS records to Cloudflare first, as "DNS only". Otherwise email stops arriving.
+3. Connect the domain to the host. Vercel's free plan does not allow commercial use, so the proposed host is Cloudflare's free plan, on the `uxora` Worker. It needs the domain's name servers to point to Cloudflare, because the site uses the address without `www`. At dominios.pt they are under Domínios, Gerir domínio, Gestão de Nameservers. If DNSSEC is on there, turn it off first. The mailbox is at dominios.pt, so copy its DNS records to Cloudflare first, as "DNS only". Otherwise email stops arriving.
 4. Redirect `www.uxora.pt` and `uxorav1.vercel.app` to `https://uxora.pt`.
 5. Check on the real address: the pages in both languages, a wrong address (it must show the 404 page), the headers, the link preview, and that email still arrives.
