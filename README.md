@@ -55,15 +55,13 @@ After that, every push to `main` updates both. Good to know:
 - Never rename or remove the `Store` class or its migration. Cloudflare would delete the enquiries.
 - `wrangler dev` needs `.jurisdiction("eu")` taken out of `worker/store.ts` while testing, because the local version doesn't support it. Also take out `routes` in `wrangler.jsonc`, or every page is sent to the real address.
 
-The Vercel copy has no form, no admin page and none of the changed texts.
-
 ## Addresses
 
 The site is live at `https://uxora.pt`, on the `uxorav1` Worker. Every push to `main` changes it. To go back to an earlier version, revert the commit on `main`. Search engines are told not to list it yet.
 
 - `wrangler.jsonc` connects `uxora.pt` and `www.uxora.pt`. Cloudflare then creates their DNS records and certificates by itself. `worker/site.ts` sends `www` and plain `http` to `https://uxora.pt`.
 - The domain is registered at dominios.pt and uses Cloudflare's name servers, which are set there under Domínios, Gerir domínio, Gestão de Nameservers. All other DNS records are kept in Cloudflare.
-- `uxorav1.vercel.app` is the first address, from before the move.
+- `uxorav1.vercel.app` is the first address, from before the move. Vercel now only sends its visitors to the same page on `https://uxora.pt` (`redirects` in `vercel.json`).
 
 Still to do:
 

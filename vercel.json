@@ -4,6 +4,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "trailingSlash": true,
+  "redirects": [{ "source": "/(.*)", "destination": "https://uxora.pt/$1", "permanent": false }],
   "headers": [
     {
       "source": "/(.*)",
