@@ -13,5 +13,7 @@
   },
   "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Store" }] },
   // Never remove or rename the class: Cloudflare would delete the enquiries.
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }]
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }],
+  // Branches get a test copy with a separate, empty database.
+  "previews": { "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Store" }] } }
 }
