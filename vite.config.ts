@@ -1,5 +1,4 @@
 import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react-swc";
 import path from "path";
 
 const admin = process.env.ADMIN === "1";
@@ -19,7 +18,7 @@ export default defineConfig(({ isSsrBuild }) => ({
   server: {
     port: 8080,
   },
-  plugins: [react()],
+  esbuild: { jsx: "automatic" },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

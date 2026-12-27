@@ -1,7 +1,7 @@
 {
   // The public site. The admin page is in wrangler.admin.jsonc and uses the database of this one, so this one is deployed first.
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "uxora",
+  "name": "uxorav1",
   "main": "worker/site.ts",
   "compatibility_date": "2026-12-01",
   "build": { "command": "npm run build:cloudflare" },

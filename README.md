@@ -36,13 +36,13 @@ A homepage and two legal pages, in Portuguese (`/`) and English (`/en/`). React,
 
 Two Workers come from this repository:
 
-- `uxora` is the public site. It keeps enquiries and changed texts in a Durable Object, a small database that Cloudflare creates with the first deploy and stores in the European Union.
+- `uxorav1` is the public site. It keeps enquiries and changed texts in a Durable Object, a small database that Cloudflare creates with the first deploy and stores in the European Union.
 - `uxora-admin` is the admin page. It has no password of its own: Cloudflare Access must protect the whole Worker. Until Access is on, it answers 403 to everyone.
 
 To set them up, in this order:
 
 1. In Cloudflare, turn on Zero Trust with the free plan.
-2. In Workers & Pages, create an application from this repository, named `uxora`. Keep the deploy command `npx wrangler deploy` and leave the build command empty.
+2. In Workers & Pages, create an application from this repository, named `uxorav1`. Keep the commands it suggests.
 3. Create a second one from the same repository, named `uxora-admin`, with the deploy command `npx wrangler deploy -c wrangler.admin.jsonc`.
 4. In `uxora-admin`, open the Access tab, protect all traffic and allow only the administrator's email address or the members of the Cloudflare account.
 
@@ -65,6 +65,6 @@ The final address is `https://uxora.pt`, registered at dominios.pt. To move ther
 
 1. In `src/content/site.ts`, fill in every `null`, set `mailbox.works` to `true` once geral@uxora.pt receives email, set `url` to `https://uxora.pt` and `launched` to `true`. 
 2. `npm run build && npm run check:launch` must pass.
-3. Connect the domain to the host. Vercel's free plan does not allow commercial use, so the proposed host is Cloudflare's free plan, on the `uxora` Worker. It needs the domain's name servers to point to Cloudflare, because the site uses the address without `www`. At dominios.pt they are under Domínios, Gerir domínio, Gestão de Nameservers. If DNSSEC is on there, turn it off first. The mailbox is at dominios.pt, so copy its DNS records to Cloudflare first, as "DNS only". Otherwise email stops arriving.
+3. Connect the domain to the host. Vercel's free plan does not allow commercial use, so the proposed host is Cloudflare's free plan, on the `uxorav1` Worker. It needs the domain's name servers to point to Cloudflare, because the site uses the address without `www`. At dominios.pt they are under Domínios, Gerir domínio, Gestão de Nameservers. If DNSSEC is on there, turn it off first. The mailbox is at dominios.pt, so copy its DNS records to Cloudflare first, as "DNS only". Otherwise email stops arriving.
 4. Redirect `www.uxora.pt` and `uxorav1.vercel.app` to `https://uxora.pt`.
 5. Check on the real address: the pages in both languages, a wrong address (it must show the 404 page), the headers, the link preview, and that email still arrives.
