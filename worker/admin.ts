@@ -31,7 +31,7 @@ async function api(request: Request, env: StoreEnv, [kind, id]: string[]): Promi
     await data.removeEnquiry(id);
     return reply(204);
   }
-  if (action === "POST notices") return json(await data.sendNotices("Aviso de teste do site uxora.pt"));
+  if (action === "POST notices") return json(await data.sendNotices("test"));
   const body: unknown = await request.json().catch(() => null);
   if (action === "PATCH enquiries/") {
     const answered = (body as { answered?: unknown } | null)?.answered;

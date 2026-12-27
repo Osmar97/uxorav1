@@ -24,7 +24,7 @@ A homepage and two legal pages, in Portuguese (`/`) and English (`/en/`). React,
 - `src/components/ContactForm.tsx` and `src/contact.ts`: the contact form. It is only in the Cloudflare build and in the preview.
 - `src/admin/`: the admin page (enquiries, texts and notices). `store.ts` talks to `worker/admin.ts`, or keeps invented enquiries in memory in the preview.
 - `src/content/changes.ts`: how texts changed in the admin page replace the ones in the code.
-- `worker/`: what runs on Cloudflare. `site.ts` serves the site and receives enquiries, `admin.ts` serves the admin page, `store.ts` is the database, `notice.ts` sends the notices.
+- `worker/`: what runs on Cloudflare. `site.ts` serves the site and receives enquiries, `admin.ts` serves the admin page, `store.ts` is the database, `notice.ts` sends the notices and `email.ts` has their words and the look of the email.
 - `wrangler.jsonc` and `wrangler.admin.jsonc`: the settings of those two Workers.
 - `src/components/Story.tsx` and `src/story.ts`: the opening, where a drawn phone becomes a real site as the page scrolls. Without JavaScript, or when the visitor prefers less motion, it is a plain section with the finished phone.
 - `public/fotos/`: photographs under CC BY 2.0 and their pencil versions. The credits in `src/content/site.ts` appear on the legal page and must stay there.

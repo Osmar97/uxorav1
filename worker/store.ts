@@ -3,6 +3,7 @@ import type { Changes } from "../src/content/changes";
 import type { Enquiry, NewEnquiry } from "../src/content/enquiry";
 import type { NoticeResult, Notices } from "../src/content/notice";
 import type { Lang } from "../src/content/texts";
+import type { NoticeKind } from "./email";
 import { botName, chatThatStarted, sendEmail, sendTelegram, type NoticeEnv } from "./notice";
 
 /** The privacy page promises 12 months. */
@@ -111,7 +112,7 @@ export class Store extends DurableObject<NoticeEnv> {
   }
 
   /** Tells the team that an enquiry arrived. If one notice fails, the other is still sent, and the enquiry is already saved. */
-  async sendNotices(title = "Novo pedido no site uxora.pt"): Promise<NoticeResult> {
+  async sendNotices(kind: NoticeKind = "enquiry"): Promise<NoticeResult> {
     const { EMAIL, NOTICE_EMAIL, TELEGRAM_TOKEN: token } = this.env;
     const chat = token && this.setting(this.chatKey(token));
     const attempt = async (name: string, send: () => Promise<unknown>) => {
@@ -125,8 +126,8 @@ export class Store extends DurableObject<NoticeEnv> {
       }
     };
     const [email, telegram] = await Promise.all([
-      EMAIL && NOTICE_EMAIL ? attempt("email", () => sendEmail(this.env, title)) : "off",
-      token && chat ? attempt("Telegram", () => sendTelegram(token, chat, title)) : "off",
+      EMAIL && NOTICE_EMAIL ? attempt("email", () => sendEmail(this.env, kind)) : "off",
+      token && chat ? attempt("Telegram", () => sendTelegram(token, chat, kind)) : "off",
     ]);
     return { email, telegram };
   }
