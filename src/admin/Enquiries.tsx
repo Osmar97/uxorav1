@@ -22,7 +22,7 @@ function Row({ enquiry: e, onAnswered, onRemove }: { enquiry: Enquiry } & Omit<P
         <h3 className="!mb-0">{e.name}</h3>
         <p className="text-small text-soft">{day.format(new Date(e.received))}</p>
       </div>
-      <p className={cn("mt-2", !e.message && "text-soft")}>{e.message || "Não deixou mensagem."}</p>
+      <p className={cn("mt-2 whitespace-pre-line", !e.message && "text-soft")}>{e.message || "Não deixou mensagem."}</p>
       <p className="mt-3 text-small text-soft [overflow-wrap:anywhere]">
         {e.email}
         {e.phone && (

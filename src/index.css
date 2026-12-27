@@ -34,6 +34,10 @@
   :focus-visible {
     @apply rounded-[4px] outline outline-[3px] outline-offset-[3px] outline-current;
   }
+  /* Also where a class sets another display, such as the contact form after it has been sent. */
+  [hidden] {
+    display: none !important;
+  }
   main {
     @apply flex-1;
   }
@@ -75,6 +79,12 @@
   }
   .story-open p {
     @apply mt-2.5 max-w-[27em] text-[18px] leading-[1.35];
+  }
+  .story-open .story-small {
+    @apply mb-2.5 mt-0 max-w-none text-base font-semibold;
+  }
+  .story-open .story-small:last-child {
+    @apply mb-0 mt-2 font-normal;
   }
   .story-links {
     @apply mt-5 flex flex-wrap items-center gap-x-6 gap-y-1 text-[17px] font-semibold;
@@ -391,8 +401,17 @@
     .story-text li {
       top: 58%;
     }
+    .story-open {
+      right: 38%;
+    }
     .story-open p {
-      @apply mt-2 text-[17px];
+      @apply mt-1.5 text-base;
+    }
+    .story-open .story-small {
+      @apply mb-1 text-[13px];
+    }
+    .story-open .story-small:last-child {
+      @apply mb-0 mt-1;
     }
   }
 }

@@ -50,7 +50,10 @@ export function startForm(form: HTMLFormElement) {
     try {
       const value = (name: string) => input(name).value.trim();
       if (!value("website")) {
-        await save({ name: value("name"), email: value("email"), phone: value("phone"), message: value("message"), lang: lang! });
+        // The choice is kept as the first line of the message, so the database stays as it is.
+        const need = value("need") && `${form.querySelector("legend")!.textContent} ${value("need")}`;
+        const message = [need, value("message")].filter(Boolean).join("\n");
+        await save({ name: value("name"), email: value("email"), phone: value("phone"), message, lang: lang! });
       }
       form.hidden = true;
       sent.hidden = false;

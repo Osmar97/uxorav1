@@ -33,7 +33,7 @@ const mailbox = {
 export const contact = {
   phone: "+351 963 125 443",
   whatsapp: "https://wa.me/351963125443",
-  email: mailbox.works || preview ? mailbox.address : null,
+  email: mailbox.works ? mailbox.address : null,
 };
 
 /** True only in `npm run build:cloudflare`. The form needs the Worker in worker/site.ts, which keeps the enquiries. */

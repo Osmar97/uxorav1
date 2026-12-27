@@ -11,8 +11,8 @@ const words = {
   pt: {
     skip: "Saltar para o conteúdo",
     main: "Principal",
-    sections: { servicos: "Serviços", como: "Como trabalhamos", "para-quem": "Para quem", sobre: "Sobre nós" },
-    talk: "Fale connosco",
+    sections: { servicos: "Serviços", setores: "Setores", como: "Como trabalhamos", sobre: "Sobre nós" },
+    talk: "Contacto",
     brand: "UXORA é uma marca usada por",
     office: "Sede",
     number: "NIPC",
@@ -22,14 +22,13 @@ const words = {
     legalNav: "Informação legal",
     legal: "Informação legal",
     privacy: "Privacidade",
-    credits: "Créditos das fotografias",
-    complaints: "Livro de Reclamações",
+    complaints: "Livro de reclamações",
   },
   en: {
     skip: "Skip to content",
     main: "Main",
-    sections: { servicos: "Services", como: "How we work", "para-quem": "Who we help", sobre: "About us" },
-    talk: "Talk to us",
+    sections: { servicos: "Services", setores: "Industries", como: "How we work", sobre: "About" },
+    talk: "Contact",
     brand: "UXORA is a brand used by",
     office: "Registered office",
     number: "Company number (NIPC)",
@@ -39,7 +38,6 @@ const words = {
     legalNav: "Legal information",
     legal: "Legal information",
     privacy: "Privacy",
-    credits: "Photo credits",
     complaints: "Complaints book",
   },
 } satisfies Record<Lang, unknown>;
@@ -109,9 +107,6 @@ export function Layout({ lang, page = "home", overStory, children }: Props) {
               </a>
               <a href={paths.privacy[lang]} className="py-[11px]">
                 {w.privacy}
-              </a>
-              <a href={`${paths.legal[lang]}#fotografias`} className="py-[11px]">
-                {w.credits}
               </a>
               <a href={complaintsBook} rel="noopener" className="py-[11px]">
                 {w.complaints}

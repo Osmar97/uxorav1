@@ -41,8 +41,19 @@ export function ContactForm({ t, lang }: { t: Texts["contact"]; lang: Lang }) {
         <Field name="phone" label={t.phone}>
           <input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={30} className={field} />
         </Field>
+        <fieldset>
+          <legend className="font-semibold">{t.need}</legend>
+          <div className="mt-1.5 grid gap-x-5 sm:grid-cols-2">
+            {t.needs.map((need) => (
+              <label key={need} className="flex min-h-11 items-center gap-3">
+                <input type="radio" name="need" value={need} className="size-5 shrink-0 accent-ink" />
+                {need}
+              </label>
+            ))}
+          </div>
+        </fieldset>
         <Field name="message" label={t.message}>
-          <textarea id="message" name="message" rows={3} maxLength={2000} className={cn(field, "resize-y")} />
+          <textarea id="message" name="message" rows={3} maxLength={1900} className={cn(field, "resize-y")} />
         </Field>
         {/* People don't see this field. Programs that fill in everything give themselves away. */}
         <div className="absolute -left-[9999px]" aria-hidden="true">
@@ -53,7 +64,7 @@ export function ContactForm({ t, lang }: { t: Texts["contact"]; lang: Lang }) {
         </button>
         <p role="alert" className="form-failed font-semibold empty:hidden" />
         <p className="text-small text-soft">
-          {t.privacy} <a href={paths.privacy[lang]}>{lang === "pt" ? "Privacidade" : "Privacy"}</a>
+          {t.privacy} <a href={paths.privacy[lang]}>{t.privacyLink}</a>
         </p>
       </form>
       <div className="form-sent" role="status" tabIndex={-1} hidden>
