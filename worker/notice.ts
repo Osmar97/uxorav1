@@ -1,3 +1,5 @@
+import { emailHtml, emailText, notices, type NoticeKind } from "./email";
+
 /** Sends the notices. They never carry anything about the visitor: that stays in the admin page. */
 export interface NoticeEnv {
   /** Cloudflare Email Sending. The test copies of branches don't have it. */
@@ -9,12 +11,13 @@ export interface NoticeEnv {
 
 const ADMIN = "https://uxora-admin.wt6d46fdmf.workers.dev/";
 
-export async function sendEmail(env: NoticeEnv, title: string) {
+export async function sendEmail(env: NoticeEnv, kind: NoticeKind) {
   await env.EMAIL!.send({
     from: { email: "avisos@uxora.pt", name: "Site UXORA" },
     to: env.NOTICE_EMAIL!,
-    subject: title,
-    text: `${title}.\n\nVeja na página de administração:\n${ADMIN}\n`,
+    subject: notices[kind].title,
+    text: emailText(kind, ADMIN),
+    html: emailHtml(kind, ADMIN),
   });
 }
 
@@ -31,8 +34,8 @@ async function telegram<T>(token: string, method: string, body: object = {}): Pr
   return answer.result;
 }
 
-export const sendTelegram = (token: string, chat: string, title: string) =>
-  telegram(token, "sendMessage", { chat_id: chat, text: `${title}.\n${ADMIN}`, link_preview_options: { is_disabled: true } });
+export const sendTelegram = (token: string, chat: string, kind: NoticeKind) =>
+  telegram(token, "sendMessage", { chat_id: chat, text: `${notices[kind].title}.\n${ADMIN}`, link_preview_options: { is_disabled: true } });
 
 export const botName = async (token: string) => (await telegram<{ username: string }>(token, "getMe")).username;
 
