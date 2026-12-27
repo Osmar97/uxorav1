@@ -7,8 +7,8 @@ import { Panel } from "./Panel";
 import { previewStore, serverStore } from "./store";
 
 const store = preview ? previewStore() : serverStore();
-/** The site is beside the admin page: uxora-admin.example.workers.dev and uxora.example.workers.dev. */
-const siteAddress = preview ? "./index.html" : `https://${location.host.replace("uxora-admin", "uxora")}/`;
+/** The site is beside the admin page: uxora-admin.example.workers.dev and uxorav1.example.workers.dev. */
+const siteAddress = preview ? "./index.html" : `https://${location.host.replace("uxora-admin", "uxorav1")}/`;
 
 createRoot(document.getElementById("admin")!).render(
   <StrictMode>

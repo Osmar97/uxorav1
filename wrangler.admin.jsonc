@@ -6,7 +6,9 @@
   "compatibility_date": "2026-12-01",
   "build": { "command": "npm run build:admin" },
   "preview_urls": false,
-  "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Store", "script_name": "uxora" }] },
+  "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Store", "script_name": "uxorav1" }] },
   // Every night, deletes the enquiries older than 12 months.
-  "triggers": { "crons": ["15 3 * * *"] }
+  "triggers": { "crons": ["15 3 * * *"] },
+  // A test copy from a branch gets no database, so it can never show or change real enquiries.
+  "previews": {}
 }
