@@ -3,10 +3,11 @@ import type { Enquiry } from "@/content/enquiry";
 import type { Lang, Texts } from "@/content/texts";
 import { cn } from "@/lib/utils";
 import { Enquiries } from "./Enquiries";
+import { NoticePanel } from "./NoticePanel";
 import type { Store } from "./store";
 import { TextEditor } from "./TextEditor";
 
-const tabs = { enquiries: "Pedidos", texts: "Textos" };
+const tabs = { enquiries: "Pedidos", texts: "Textos", notices: "Avisos" };
 
 export function Panel({ store }: { store: Store }) {
   const [tab, setTab] = useState<keyof typeof tabs>("enquiries");
@@ -70,6 +71,7 @@ export function Panel({ store }: { store: Store }) {
           }}
         />
       )}
+      {tab === "notices" && <NoticePanel store={store} />}
     </>
   );
 }

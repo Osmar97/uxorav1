@@ -15,6 +15,8 @@
     "run_worker_first": ["/*", "!/assets/*", "!/fotos/*"]
   },
   "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Store" }] },
+  // Tells the team about new enquiries. The secrets NOTICE_EMAIL and TELEGRAM_TOKEN are set in the dashboard, never here.
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["avisos@uxora.pt"] }],
   // Never remove or rename the class: Cloudflare would delete the enquiries.
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }],
   // Branches get a test copy with a separate, empty database.
