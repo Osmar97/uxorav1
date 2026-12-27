@@ -19,10 +19,12 @@ interface Page {
   versions?: Record<Lang, string>;
   title: string;
   description: string;
+  /** Text of the link preview, where it differs from the description. */
+  share?: string;
   element: ReactElement;
 }
 
-const page = (name: PageName, lang: Lang, title: string, description: string, element: ReactElement): Page => ({
+const page = (name: PageName, lang: Lang, title: string, description: string, element: ReactElement, share?: string): Page => ({
   path: paths[name][lang],
   lang,
   home: name === "home",
@@ -30,11 +32,12 @@ const page = (name: PageName, lang: Lang, title: string, description: string, el
   title,
   description,
   element,
+  share,
 });
 
 const listPages = (): Page[] => [
   ...(["pt", "en"] as const).flatMap((lang) => [
-    page("home", lang, texts[lang].search.title, texts[lang].search.description, <Home lang={lang} />),
+    page("home", lang, texts[lang].search.title, texts[lang].search.description, <Home lang={lang} />, texts[lang].search.share),
     page("legal", lang, `${legal[lang].title} | UXORA`, `${legal[lang].intro} Caminhos Obstinados Lda.`, <LegalInformation lang={lang} />),
     page("privacy", lang, `${privacy[lang].title} | UXORA`, privacy[lang].intro, <Privacy lang={lang} />),
   ]),

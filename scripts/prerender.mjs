@@ -36,7 +36,7 @@ function finish(page, body) {
     `<meta property="og:locale" content="${page.lang === "pt" ? "pt_PT" : "en_GB"}">`,
     `<meta property="og:site_name" content="UXORA">`,
     `<meta property="og:title" content="${escape(page.title)}">`,
-    `<meta property="og:description" content="${escape(page.description)}">`,
+    `<meta property="og:description" content="${escape(page.share ?? page.description)}">`,
   ];
   if (site.url) {
     head.push(

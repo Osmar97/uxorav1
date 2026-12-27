@@ -55,12 +55,14 @@ export function Story({ opening, example }: Pick<Texts, "opening" | "example">) 
         <div className="story-stage">
           <div className="story-text">
             <div className="story-open">
+              <p className="story-small">{opening.brand}</p>
               <h1>{opening.title}</h1>
               <p>{opening.text}</p>
               <div className="story-links">
                 <a href="#contacto">{opening.button}</a>
                 <a href="#servicos">{opening.link}</a>
               </div>
+              <p className="story-small">{opening.note}</p>
             </div>
             <ol>
               {example.steps.map((step) => (
