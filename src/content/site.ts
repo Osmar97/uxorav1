@@ -5,10 +5,10 @@ import type { Lang } from "./texts";
  * The pages leave a `null` out, and `npm run check:launch` fails while something is missing. Page texts are in texts.ts.
  */
 export const site = {
-  /** Set to true at the final address, once nothing is missing. Until then search engines are told not to index. */
+  /** Set to true once nothing is missing. Until then search engines are told not to index. */
   launched: false,
-  /** Address with no trailing slash, for link previews and search engines. Change to https://uxora.pt when that domain works. */
-  url: "https://uxorav1.vercel.app" as string | null,
+  /** Address with no trailing slash, for link previews and search engines. Also in wrangler.jsonc and worker/site.ts. */
+  url: "https://uxora.pt",
 };
 
 /** The spaces inside numbers are no-break spaces (\u00a0), so a number stays on one line. */

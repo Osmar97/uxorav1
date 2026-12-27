@@ -2,13 +2,12 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "@/index.css";
 import { Logo } from "@/components/Logo";
-import { preview } from "@/content/site";
+import { preview, site } from "@/content/site";
 import { Panel } from "./Panel";
 import { previewStore, serverStore } from "./store";
 
 const store = preview ? previewStore() : serverStore();
-/** The site is beside the admin page: uxora-admin.example.workers.dev and uxorav1.example.workers.dev. */
-const siteAddress = preview ? "./index.html" : `https://${location.host.replace("uxora-admin", "uxorav1")}/`;
+const siteAddress = preview ? "./index.html" : `${site.url}/`;
 
 createRoot(document.getElementById("admin")!).render(
   <StrictMode>

@@ -11,6 +11,8 @@ interface Env extends StoreEnv {
   ASSETS: Fetcher;
 }
 const LONGEST = 20_000;
+/** The first address in wrangler.jsonc. Visitors who come with www or without https are sent to it. */
+const HOME = "https://uxora.pt";
 
 async function addEnquiry(request: Request, env: Env) {
   const reply = (status: number) => new Response(null, { status, headers: { "Cache-Control": "no-store" } });
@@ -38,7 +40,10 @@ async function changedPage(address: string, env: Env) {
 
 export default {
   async fetch(request, env) {
-    const { pathname } = new URL(request.url);
+    const { hostname, origin, pathname, search } = new URL(request.url);
+    if (origin !== HOME && `https://${hostname.replace(/^www\./, "")}` === HOME) {
+      return Response.redirect(HOME + pathname + search, 301);
+    }
     if (pathname === "/api/enquiries") return addEnquiry(request, env);
 
     if (request.method === "GET") {

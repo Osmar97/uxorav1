@@ -44,7 +44,7 @@ To set them up, in this order:
 1. In Cloudflare, turn on Zero Trust with the free plan.
 2. In Workers & Pages, create an application from this repository, named `uxorav1`. Keep the commands it suggests.
 3. Create a second one from the same repository, named `uxora-admin`, with the deploy command `npx wrangler deploy -c wrangler.admin.jsonc`.
-4. In `uxora-admin`, open the Access tab, protect all traffic and allow only the administrator's email address or the members of the Cloudflare account.
+4. In `uxora-admin`, open the Security tab, press Enable access, protect all traffic and allow only the administrator's email address or the members of the Cloudflare account.
 
 After that, every push to `main` updates both. Good to know:
 
@@ -53,18 +53,20 @@ After that, every push to `main` updates both. Good to know:
 - The form accepts at most 30 enquiries an hour. Enquiries are deleted after 12 months, every night.
 - On the free plan, Cloudflare counts 100,000 requests a day for each kind of use and stops answering above that until midnight UTC.
 - Never rename or remove the `Store` class or its migration. Cloudflare would delete the enquiries.
-- `wrangler dev` needs `.jurisdiction("eu")` taken out of `worker/store.ts` while testing, because the local version doesn't support it.
+- `wrangler dev` needs `.jurisdiction("eu")` taken out of `worker/store.ts` while testing, because the local version doesn't support it. Also take out `routes` in `wrangler.jsonc`, or every page is sent to the real address.
 
 The Vercel copy has no form, no admin page and none of the changed texts.
 
 ## Addresses
 
-The site is live at `https://uxorav1.vercel.app`, a temporary address. Vercel publishes every push to `main`, and search engines are told not to list the site there. To go back to an earlier version, revert the commit on `main`.
+The site is live at `https://uxora.pt`, on the `uxorav1` Worker. Every push to `main` changes it. To go back to an earlier version, revert the commit on `main`. Search engines are told not to list it yet.
 
-The final address is `https://uxora.pt`, registered at dominios.pt. To move there:
+- `wrangler.jsonc` connects `uxora.pt` and `www.uxora.pt`. Cloudflare then creates their DNS records and certificates by itself. `worker/site.ts` sends `www` and plain `http` to `https://uxora.pt`.
+- The domain is registered at dominios.pt and uses Cloudflare's name servers, which are set there under Domínios, Gerir domínio, Gestão de Nameservers. All other DNS records are kept in Cloudflare.
+- `uxorav1.vercel.app` is the first address, from before the move.
 
-1. In `src/content/site.ts`, fill in every `null`, set `mailbox.works` to `true` once geral@uxora.pt receives email, set `url` to `https://uxora.pt` and `launched` to `true`. 
-2. `npm run build && npm run check:launch` must pass.
-3. Connect the domain to the host. Vercel's free plan does not allow commercial use, so the proposed host is Cloudflare's free plan, on the `uxorav1` Worker. It needs the domain's name servers to point to Cloudflare, because the site uses the address without `www`. At dominios.pt they are under Domínios, Gerir domínio, Gestão de Nameservers. If DNSSEC is on there, turn it off first. The mailbox is at dominios.pt, so copy its DNS records to Cloudflare first, as "DNS only". Otherwise email stops arriving.
-4. Redirect `www.uxora.pt` and `uxorav1.vercel.app` to `https://uxora.pt`.
-5. Check on the real address: the pages in both languages, a wrong address (it must show the 404 page), the headers, the link preview, and that email still arrives.
+Still to do:
+
+1. Create the mailbox geral@uxora.pt, add its DNS records in Cloudflare as "DNS only", and test that email arrives and leaves. Then set `mailbox.works` to `true` in `src/content/site.ts`.
+2. Set `launched` to `true` there, so that search engines can list the site.
+3. `npm run build:cloudflare && npm run check:launch` must pass.
