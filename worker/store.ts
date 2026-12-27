@@ -1,7 +1,9 @@
 import { DurableObject } from "cloudflare:workers";
 import type { Changes } from "../src/content/changes";
 import type { Enquiry, NewEnquiry } from "../src/content/enquiry";
+import type { NoticeResult, Notices } from "../src/content/notice";
 import type { Lang } from "../src/content/texts";
+import { botName, chatThatStarted, sendEmail, sendTelegram, type NoticeEnv } from "./notice";
 
 /** The privacy page promises 12 months. */
 const KEEP = "-12 months";
@@ -12,10 +14,10 @@ const MOST_PER_HOUR = 30;
  * The enquiries and the texts changed in the admin page, in a small database of its own inside Cloudflare.
  * The site and the admin page use the same one. Only the admin page may call the methods that read or change enquiries.
  */
-export class Store extends DurableObject {
+export class Store extends DurableObject<NoticeEnv> {
   private sql = this.ctx.storage.sql;
 
-  constructor(ctx: DurableObjectState, env: Cloudflare.Env) {
+  constructor(ctx: DurableObjectState, env: NoticeEnv) {
     super(ctx, env);
     this.sql.exec(`
       create table if not exists enquiries (
@@ -30,6 +32,7 @@ export class Store extends DurableObject {
       );
       create index if not exists enquiries_received on enquiries (received);
       create table if not exists site_texts (lang text primary key, changes text not null);
+      create table if not exists settings (key text primary key, value text not null);
     `);
   }
 
@@ -75,6 +78,57 @@ export class Store extends DurableObject {
 
   saveTexts(lang: Lang, changes: Changes) {
     this.sql.exec("insert or replace into site_texts (lang, changes) values (?, ?)", lang, JSON.stringify(changes));
+  }
+
+  private setting(key: string): string | undefined {
+    return this.sql.exec<{ value: string }>("select value from settings where key = ?", key).toArray()[0]?.value;
+  }
+
+  private saveSetting(key: string, value: string) {
+    this.sql.exec("insert or replace into settings (key, value) values (?, ?)", key, value);
+  }
+
+  /** Where the chat is saved. A new bot has another number, so it has to be started again. */
+  private chatKey = (token: string) => `telegram chat of bot ${token.split(":")[0]}`;
+
+  /** What is set up. While Telegram waits for Start, this is also what finds the chat. */
+  async notices(): Promise<Notices> {
+    const { EMAIL, NOTICE_EMAIL, TELEGRAM_TOKEN: token } = this.env;
+    const email = EMAIL && NOTICE_EMAIL ? "on" : "off";
+    if (!token) return { email, telegram: "off" };
+    if (this.setting(this.chatKey(token))) return { email, telegram: "on" };
+    const code = this.setting("telegram code") ?? crypto.randomUUID();
+    this.saveSetting("telegram code", code);
+    try {
+      const chat = await chatThatStarted(token, code);
+      if (!chat) return { email, telegram: "start", link: `https://t.me/${await botName(token)}?start=${code}` };
+      this.saveSetting(this.chatKey(token), chat);
+      return { email, telegram: "on" };
+    } catch (error) {
+      console.error("Telegram bot not reached", (error as Error).message);
+      return { email, telegram: "wrong token" };
+    }
+  }
+
+  /** Tells the team that an enquiry arrived. If one notice fails, the other is still sent, and the enquiry is already saved. */
+  async sendNotices(title = "Novo pedido no site uxora.pt"): Promise<NoticeResult> {
+    const { EMAIL, NOTICE_EMAIL, TELEGRAM_TOKEN: token } = this.env;
+    const chat = token && this.setting(this.chatKey(token));
+    const attempt = async (name: string, send: () => Promise<unknown>) => {
+      try {
+        await send();
+        return "sent";
+      } catch (error) {
+        const { code, message } = error as Error & { code?: string };
+        console.error(`Notice by ${name} not sent`, code, message);
+        return code ?? message;
+      }
+    };
+    const [email, telegram] = await Promise.all([
+      EMAIL && NOTICE_EMAIL ? attempt("email", () => sendEmail(this.env, title)) : "off",
+      token && chat ? attempt("Telegram", () => sendTelegram(token, chat, title)) : "off",
+    ]);
+    return { email, telegram };
   }
 }
 

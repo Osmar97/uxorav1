@@ -1,5 +1,6 @@
 import { changesBetween, withChanges, type Changes } from "@/content/changes";
 import type { Enquiry } from "@/content/enquiry";
+import type { NoticeResult, Notices } from "@/content/notice";
 import { texts, type Lang, type Texts } from "@/content/texts";
 
 /** What the admin page needs. A call that fails throws. */
@@ -9,6 +10,8 @@ export interface Store {
   remove(id: string): Promise<void>;
   texts(): Promise<Record<Lang, Texts>>;
   saveTexts(lang: Lang, value: Texts): Promise<void>;
+  notices(): Promise<Notices>;
+  testNotices(): Promise<NoticeResult>;
 }
 
 const hoursAgo = (hours: number) => new Date(Date.now() - hours * 3_600_000).toISOString();
@@ -60,6 +63,8 @@ export function previewStore(): Store {
     saveTexts: async (lang, value) => {
       saved[lang] = structuredClone(value);
     },
+    notices: async () => ({ email: "on", telegram: "on" }),
+    testNotices: async () => ({ email: "sent", telegram: "sent" }),
   };
 }
 
@@ -83,5 +88,7 @@ export function serverStore(): Store {
       return { pt: withChanges(texts.pt, saved.pt), en: withChanges(texts.en, saved.en) };
     },
     saveTexts: async (lang, value) => void (await call("PUT", `texts/${lang}`, changesBetween(texts[lang], value))),
+    notices: () => read("notices"),
+    testNotices: async () => (await call("POST", "notices")).json(),
   };
 }

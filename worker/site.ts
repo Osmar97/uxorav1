@@ -14,7 +14,7 @@ const LONGEST = 20_000;
 /** The first address in wrangler.jsonc. Visitors who come with www or without https are sent to it. */
 const HOME = "https://uxora.pt";
 
-async function addEnquiry(request: Request, env: Env) {
+async function addEnquiry(request: Request, env: Env, ctx: ExecutionContext) {
   const reply = (status: number) => new Response(null, { status, headers: { "Cache-Control": "no-store" } });
   if (request.method !== "POST") return reply(405);
   if (request.headers.get("Origin") !== new URL(request.url).origin) return reply(403);
@@ -27,7 +27,11 @@ async function addEnquiry(request: Request, env: Env) {
     // Not JSON: refused below.
   }
   if (!enquiry) return reply(400);
-  return reply((await store(env).addEnquiry(enquiry)) ? 201 : 429);
+  const data = store(env);
+  if (!(await data.addEnquiry(enquiry))) return reply(429);
+  // The visitor doesn't wait for the notices.
+  ctx.waitUntil(data.sendNotices());
+  return reply(201);
 }
 
 /** The page with the changed texts, or null when nothing was changed. */
@@ -39,12 +43,12 @@ async function changedPage(address: string, env: Env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const { hostname, origin, pathname, search } = new URL(request.url);
     if (origin !== HOME && `https://${hostname.replace(/^www\./, "")}` === HOME) {
       return Response.redirect(HOME + pathname + search, 301);
     }
-    if (pathname === "/api/enquiries") return addEnquiry(request, env);
+    if (pathname === "/api/enquiries") return addEnquiry(request, env, ctx);
 
     if (request.method === "GET") {
       try {

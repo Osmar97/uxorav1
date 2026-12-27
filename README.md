@@ -9,7 +9,7 @@ A homepage and two legal pages, in Portuguese (`/`) and English (`/en/`). React,
 | `npm install` | Installs what the site needs |
 | `npm run dev` | Starts Vite. The pages are written at build time, so use `npm run build` and `npm run preview` to see them |
 | `npm run build` | Writes the finished site to `dist/` |
-| `npm run build:preview` | A private version that opens from any folder. It also shows the contact form, the email address and the admin page (`admin.html`), with nothing sent or saved |
+| `npm run build:preview` | A private version that opens from any folder. It also shows the contact form and the admin page (`admin.html`), with nothing sent or saved |
 | `npm run build:cloudflare` | The site for Cloudflare, with the contact form. `wrangler deploy` runs it by itself |
 | `npm run build:admin` | The admin page for Cloudflare. `wrangler deploy -c wrangler.admin.jsonc` runs it by itself |
 | `npm run check:launch` | After a build, lists everything still missing before the final address |
@@ -22,9 +22,9 @@ A homepage and two legal pages, in Portuguese (`/`) and English (`/en/`). React,
 - `src/content/paths.ts`: the address of each page in each language.
 - `src/pages/`: the pages.
 - `src/components/ContactForm.tsx` and `src/contact.ts`: the contact form. It is only in the Cloudflare build and in the preview.
-- `src/admin/`: the admin page (enquiries and texts). `store.ts` talks to `worker/admin.ts`, or keeps invented enquiries in memory in the preview.
+- `src/admin/`: the admin page (enquiries, texts and notices). `store.ts` talks to `worker/admin.ts`, or keeps invented enquiries in memory in the preview.
 - `src/content/changes.ts`: how texts changed in the admin page replace the ones in the code.
-- `worker/`: what runs on Cloudflare. `site.ts` serves the site and receives enquiries, `admin.ts` serves the admin page, `store.ts` is the database.
+- `worker/`: what runs on Cloudflare. `site.ts` serves the site and receives enquiries, `admin.ts` serves the admin page, `store.ts` is the database, `notice.ts` sends the notices.
 - `wrangler.jsonc` and `wrangler.admin.jsonc`: the settings of those two Workers.
 - `src/components/Story.tsx` and `src/story.ts`: the opening, where a drawn phone becomes a real site as the page scrolls. Without JavaScript, or when the visitor prefers less motion, it is a plain section with the finished phone.
 - `public/fotos/`: photographs under CC BY 2.0 and their pencil versions. The credits in `src/content/site.ts` appear on the legal page and must stay there.
@@ -54,6 +54,14 @@ After that, every push to `main` updates both. Good to know:
 - On the free plan, Cloudflare counts 100,000 requests a day for each kind of use and stops answering above that until midnight UTC.
 - Never rename or remove the `Store` class or its migration. Cloudflare would delete the enquiries.
 - `wrangler dev` needs `.jurisdiction("eu")` taken out of `worker/store.ts` while testing, because the local version doesn't support it. Also take out `routes` in `wrangler.jsonc`, or every page is sent to the real address.
+
+### Notices of new enquiries
+
+The site can tell the team by email and by Telegram that an enquiry arrived. The notice has no visitor details, only a link to the admin page. Each one is off until its secret exists. The state and a test button are in the admin page, under Avisos.
+
+- Email: in Cloudflare, under Compute, Email Service, onboard `uxora.pt` for Email Sending and add the receiving address as a verified destination address. Then add that address to the `uxorav1` Worker as the secret `NOTICE_EMAIL`. Do not turn on Email Routing for the domain: it takes over the incoming mail.
+- Telegram: create a bot with @BotFather and add its token to the `uxorav1` Worker as the secret `TELEGRAM_TOKEN`. Then open the bot from the link in Avisos and press Start. Only the account that used that link receives the notices.
+- Email Sending creates a DMARC record that rejects mail without a valid signature. Before the mailbox geral@uxora.pt sends mail from another provider, set up its SPF and DKIM records.
 
 ## Addresses
 
