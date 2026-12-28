@@ -7,7 +7,11 @@
 
 @layer base {
   html {
+    /* The height of the header. */
     scroll-padding-top: 66px;
+    @screen md {
+      scroll-padding-top: 69px;
+    }
   }
   body {
     @apply flex min-h-screen flex-col bg-paper font-sans text-[17px] leading-[1.5] text-ink;
@@ -247,7 +251,7 @@
     text-decoration-thickness: 2px;
   }
 
-  .steps path,
+  .step-number path,
   .more path {
     @apply fill-none stroke-current;
     stroke-width: 2.6;
@@ -283,11 +287,23 @@
   .steps li > :last-child {
     @apply min-w-0 [overflow-wrap:anywhere];
   }
-  .steps span {
-    @apply relative grid size-14 shrink-0 place-items-center font-hand text-[26px] font-medium leading-none lg:mb-5;
+  .step-number {
+    @apply relative grid size-14 shrink-0 place-items-center font-hand text-[26px] font-medium leading-none;
   }
-  .steps svg {
+  .step-number svg {
     @apply absolute inset-0 size-full;
+  }
+  .steps .step-number {
+    @apply lg:mb-5;
+  }
+  .next-steps {
+    @apply mt-4 grid gap-y-3;
+  }
+  .next-steps li {
+    @apply flex items-center gap-3.5;
+  }
+  .next-steps .step-number {
+    @apply size-10 text-[19px];
   }
 
   .contact {
@@ -541,6 +557,7 @@
 
 /* The form is checked and sent by a script. */
 @media (scripting: none) {
+  .form-only,
   .contact-form {
     display: none;
   }

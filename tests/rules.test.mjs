@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { changesBetween, mergeChanges, readChanges, withChanges } from "../src/content/changes.ts";
-import { readEnquiry, validPhone, whatsappNumber } from "../src/content/enquiry.ts";
+import { readEnquiry, validEmail, validPhone, whatsappNumber } from "../src/content/enquiry.ts";
 import { pt } from "../src/content/texts.ts";
 
 const place = "how.steps.1.title";
@@ -57,4 +57,9 @@ test("texts for places that don't exist are refused", () => {
 test("a phone number is optional, but what is written must be one", () => {
   for (const phone of ["", "912345678", "+351 912 345 678", "(+44) 20-7946-0958"]) assert.equal(validPhone(phone), true, phone);
   for (const phone of ["abc not phone", "12345", "912345678 ou 9x"]) assert.equal(validPhone(phone), false, phone);
+});
+
+test("an email address needs a complete domain", () => {
+  for (const email of ["ana@exemplo.pt", "ana.b+c@mail.exemplo.co.uk"]) assert.equal(validEmail(email), true, email);
+  for (const email of ["a@b", "ana@exemplo..pt", "ana@.pt", "ana@exemplo.pt.", "ana@a.pt?bcc=b@c.pt"]) assert.equal(validEmail(email), false, email);
 });

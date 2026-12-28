@@ -49,6 +49,8 @@ const labels: Record<string, string> = {
   need: "Pergunta sobre o que procura",
   needs: "Opção",
   message: "Campo da mensagem",
+  messageHint: "Ajuda do campo da mensagem",
+  messageLong: "Aviso de mensagem longa",
   sending: "Botão, durante o envio",
   privacy: "Nota de privacidade",
   privacyLink: "Ligação para a privacidade",
@@ -58,10 +60,15 @@ const labels: Record<string, string> = {
   sentTitle: "Pedido recebido, título",
   sentText: "Pedido recebido, texto antes do email",
   sentNext: "Pedido recebido, passo seguinte",
+  sendAgain: "Pedido recebido, botão",
   failed: "Se o envio falhar",
-  direct: "Título do WhatsApp",
+  refused: "Se o site não aceitar o pedido",
+  direct: "Título dos contactos",
   whatsapp: "Ligação do WhatsApp",
+  call: "Antes do número de telefone",
   hours: "Horário e visitas",
+  next: "Título dos passos seguintes",
+  nextSteps: "Passo seguinte",
 };
 
 /** "Bloco 2, Lista 3" for ["items", 1, "list", 2]. */
