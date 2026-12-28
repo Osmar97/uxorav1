@@ -9,6 +9,16 @@ import { cn } from "@/lib/utils";
 const section = "py-[clamp(80px,9vw,136px)]";
 const lead = "max-w-[30em] text-lead text-soft";
 
+/** A number in a hand-drawn ring. */
+const StepNumber = ({ children }: { children: number }) => (
+  <span className="step-number" aria-hidden="true">
+    <svg viewBox="0 0 60 60">
+      <path d="M33 5C14 3 4 16 5 31s14 25 29 23 23-15 21-29S42 5 25 7" />
+    </svg>
+    {children}
+  </span>
+);
+
 export function Home({ lang }: { lang: Lang }) {
   const t = texts[lang];
   const { integrations, care } = t.services;
@@ -132,12 +142,7 @@ export function Home({ lang }: { lang: Lang }) {
           <ol className="steps">
             {t.how.steps.map((s, i) => (
               <li key={s.title}>
-                <span aria-hidden="true">
-                  <svg viewBox="0 0 60 60">
-                    <path d="M33 5C14 3 4 16 5 31s14 25 29 23 23-15 21-29S42 5 25 7" />
-                  </svg>
-                  {i + 1}
-                </span>
+                <StepNumber>{i + 1}</StepNumber>
                 <div>
                   <h3>{s.title}</h3>
                   <p className="max-w-[26em] text-band">{s.text}</p>
@@ -185,17 +190,30 @@ export function Home({ lang }: { lang: Lang }) {
       </section>
 
       <section id="contacto" className={`${section} bg-band`}>
-        <div className={`${wrap} ${twoColumns} items-start gap-y-10`}>
+        {/* On phones the form comes before the other contacts. */}
+        <div className={`${wrap} ${twoColumns} items-start gap-y-10 md:grid-rows-[auto_1fr]`}>
           <div>
             <h2>{t.contact.title}</h2>
             <p className="mt-5 max-w-[27em] text-lead">{t.contact.text}</p>
-            <h3 className="mt-9">{t.contact.direct}</h3>
+            {showForm && (
+              <a href={contact.whatsapp[lang]} rel="noopener" className="form-only mt-2 inline-block py-2.5 font-semibold md:hidden">
+                {t.contact.whatsapp}
+              </a>
+            )}
+          </div>
+          {showForm && (
+            <div className="md:col-start-2 md:row-span-2 md:row-start-1">
+              <ContactForm t={t.contact} lang={lang} />
+            </div>
+          )}
+          <div>
+            <h3>{t.contact.direct}</h3>
             <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
               <a href={contact.whatsapp[lang]} rel="noopener" className={cn(buttonVariants({ variant: "outline" }), "border-[1.5px] border-ink")}>
                 {t.contact.whatsapp}
               </a>
               <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="py-2 text-[21px] font-bold no-underline hover:underline">
-                {contact.phone}
+                {t.contact.call} {contact.phone}
               </a>
             </div>
             {contact.email && (
@@ -206,8 +224,17 @@ export function Home({ lang }: { lang: Lang }) {
               </p>
             )}
             <p className="mt-4 max-w-[30em]">{t.contact.hours}</p>
+            {/* On phones the thank-you message already says it. */}
+            <h3 className="mt-10 max-md:hidden">{t.contact.next}</h3>
+            <ol className="next-steps max-md:hidden">
+              {t.contact.nextSteps.map((step, i) => (
+                <li key={i}>
+                  <StepNumber>{i + 1}</StepNumber>
+                  <p>{step}</p>
+                </li>
+              ))}
+            </ol>
           </div>
-          {showForm && <ContactForm t={t.contact} lang={lang} />}
         </div>
       </section>
     </Layout>
