@@ -258,7 +258,7 @@ export const pt = {
     whatsapp: "Escrever no WhatsApp",
     hours: "Dias úteis, das 9h às 18h. Também o podemos visitar na Grande Lisboa e na península de Setúbal.",
   },
-  tagline: "Tecnologia que faz avançar as empresas.",
+  tagline: "O domínio, o alojamento e as contas ficam em nome da sua empresa.",
 };
 
 export type Texts = typeof pt;
@@ -519,7 +519,7 @@ export const en: Texts = {
     whatsapp: "Write on WhatsApp",
     hours: "Weekdays, 9:00 to 18:00. We can also visit you in Greater Lisbon and the Setúbal peninsula.",
   },
-  tagline: "Technology that moves business forward.",
+  tagline: "The domain, hosting and accounts are in your company’s name.",
 };
 
 export type Lang = "pt" | "en";

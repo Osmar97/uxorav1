@@ -13,13 +13,13 @@ const words = {
     main: "Principal",
     sections: { projetos: "Projetos", servicos: "Serviços", setores: "Setores", como: "Como trabalhamos", sobre: "Sobre nós" },
     talk: "Contacto",
-    brand: "UXORA é uma marca usada por",
+    brand: "UXORA é uma marca da",
     office: "Sede",
     number: "NIPC",
     registration: "Matrícula",
     capital: "Capital social",
     photos: "Tirando as imagens dos projetos, as fotografias são ilustrativas e não mostram clientes nem a equipa.",
-    legalNav: "Informação legal",
+    legalNav: "Ligações legais",
     legal: "Informação legal",
     privacy: "Privacidade",
     complaints: "Livro de reclamações",
@@ -29,13 +29,13 @@ const words = {
     main: "Main",
     sections: { projetos: "Projects", servicos: "Services", setores: "Industries", como: "How we work", sobre: "About" },
     talk: "Contact",
-    brand: "UXORA is a brand used by",
+    brand: "UXORA is a brand of",
     office: "Registered office",
     number: "Company number (NIPC)",
     registration: "Registration",
     capital: "Share capital",
     photos: "Apart from the project images, the photographs are illustrative and do not show clients or the team.",
-    legalNav: "Legal information",
+    legalNav: "Legal links",
     legal: "Legal information",
     privacy: "Privacy",
     complaints: "Complaints book",
@@ -61,6 +61,13 @@ export function Layout({ lang, page = "home", overStory, children }: Props) {
       {label}
     </a>
   ));
+  const facts: [label: string, value: string, portuguese?: boolean][] = [
+    [w.office, company.office, true],
+    [w.number, company.taxNumber],
+    [w.registration, company.registry, true],
+    [w.capital, company.shareCapital[lang]],
+  ];
+  const legalLink = "py-[11px] aria-[current=page]:text-white aria-[current=page]:no-underline";
   return (
     <>
       <a href="#conteudo" className="skip-link">
@@ -103,24 +110,37 @@ export function Layout({ lang, page = "home", overStory, children }: Props) {
       </main>
       <footer className="bg-ink text-white">
         <div className={`${wrap} pb-9 pt-14`}>
-          <p className="max-w-[16em] text-[clamp(26px,3vw,40px)] font-bold leading-[1.08] tracking-[-0.035em]">
+          <p className="max-w-[19em] text-[clamp(24px,2.5vw,34px)] font-bold leading-[1.12] tracking-[-0.035em] [text-wrap:balance]">
             {texts[lang].tagline}
           </p>
           <div className={`${twoColumns} mt-10 gap-y-4 text-small text-band`}>
-            <p>
-              {w.brand} {company.name}
-              {` ${w.office}: ${company.office}. ${w.number}: ${company.taxNumber}. ${w.registration}: ${company.registry}. ${w.capital}: ${company.shareCapital}.`}
-              <br />
-              {w.photos}
-            </p>
-            <nav aria-label={w.legalNav} className="flex flex-wrap content-start items-start gap-x-6">
-              <a href={paths.legal[lang]} className="py-[11px]">
+            <div>
+              <p className="text-base font-semibold text-white">
+                {w.brand} {company.name}
+              </p>
+              <dl className="mt-3 grid gap-y-1 sm:grid-cols-[auto_1fr] sm:gap-x-6">
+                {facts.map(([label, value, portuguese]) => (
+                  <div key={label} className="sm:contents">
+                    <dt className="inline">
+                      {label}
+                      <span className="sm:hidden">: </span>
+                    </dt>
+                    <dd className="inline" lang={portuguese ? "pt-PT" : undefined}>
+                      {value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            {/* From md on, moved up by its own padding, so the first link sits on the line of the company name. */}
+            <nav aria-label={w.legalNav} className="flex flex-col items-start gap-x-6 sm:flex-row md:-mt-[9.5px] md:flex-col">
+              <a href={paths.legal[lang]} aria-current={page === "legal" ? "page" : undefined} className={legalLink}>
                 {w.legal}
               </a>
-              <a href={paths.privacy[lang]} className="py-[11px]">
+              <a href={paths.privacy[lang]} aria-current={page === "privacy" ? "page" : undefined} className={legalLink}>
                 {w.privacy}
               </a>
-              <a href={complaintsBook} rel="noopener" className="py-[11px]">
+              <a href={complaintsBook} rel="noopener" className={legalLink}>
                 {w.complaints}
               </a>
               {preview && (
@@ -130,6 +150,8 @@ export function Layout({ lang, page = "home", overStory, children }: Props) {
               )}
             </nav>
           </div>
+          {/* The other pages show no photographs. */}
+          {page === "home" && <p className="mt-8 max-w-[36em] text-small text-band">{w.photos}</p>}
         </div>
       </footer>
     </>
