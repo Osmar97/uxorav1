@@ -62,7 +62,8 @@ function finish(page, body) {
     .replace(/href="(\/[^"#]*)(#[^"]*)?"/g, (link, target, hash = "") =>
       pages.some((p) => p.path === target) ? `href="${target === page.path && hash ? hash : flat(target) + hash}"` : link,
     )
-    .replace(/(href|src)="\/(?=\w)/g, '$1="./');
+    .replace(/(href|src)="\/(?=\w)/g, '$1="./')
+    .replace(/srcset="[^"]*"/gi, (sizes) => sizes.replace(/\/fotos\//g, "./fotos/"));
 }
 
 for (const page of pages) {

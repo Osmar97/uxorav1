@@ -97,7 +97,7 @@ The site can tell the team by email and by Telegram that an enquiry arrived. The
 
 ## Addresses
 
-The site is live at `https://uxora.pt`, on the `uxorav1` Worker. Every push to `main` changes it. To go back to an earlier version, revert the commit on `main`. Search engines are told not to list it yet.
+The site is live at `https://uxora.pt`, on the `uxorav1` Worker. Every push to `main` changes it. To go back to an earlier version, revert the commit on `main`. Search engines may list it.
 
 - `wrangler.jsonc` connects `uxora.pt` and `www.uxora.pt`. Cloudflare then creates their DNS records and certificates by itself. `worker/site.ts` sends `www` and plain `http` to `https://uxora.pt`.
 - The domain is registered at dominios.pt and uses Cloudflare's name servers, which are set there under Domínios, Gerir domínio, Gestão de Nameservers. All other DNS records are kept in Cloudflare.
@@ -105,6 +105,5 @@ The site is live at `https://uxora.pt`, on the `uxorav1` Worker. Every push to `
 
 Still to do:
 
-1. Create the mailbox geral@uxora.pt, add its DNS records in Cloudflare as "DNS only", and test that email arrives and leaves. Then set `mailbox.works` to `true` in `src/content/site.ts`.
-2. Set `launched` to `true` there, so that search engines can list the site.
-3. `npm run build:cloudflare && npm run check:launch` must pass.
+1. Create the mailbox geral@uxora.pt, add its DNS records in Cloudflare as "DNS only", and test that email arrives and leaves. Then set `mailbox.works` to `true` in `src/content/site.ts`. Until then the legal page has no email address.
+2. `npm run build:cloudflare && npm run check:launch` must pass.

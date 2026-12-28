@@ -5,8 +5,8 @@ import type { Lang } from "./texts";
  * The pages leave a `null` out, and `npm run check:launch` fails while something is missing. Page texts are in texts.ts.
  */
 export const site = {
-  /** Set to true once nothing is missing. Until then search engines are told not to index. */
-  launched: false,
+  /** While false, search engines are told not to list the site. */
+  launched: true,
   /** Address with no trailing slash, for link previews and search engines. Also in wrangler.jsonc and worker/site.ts. */
   url: "https://uxora.pt",
 };

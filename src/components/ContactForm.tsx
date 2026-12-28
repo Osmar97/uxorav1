@@ -5,7 +5,7 @@ import { contact, preview } from "@/content/site";
 import type { Lang, Texts } from "@/content/texts";
 import { cn } from "@/lib/utils";
 
-const field = "mt-1.5 block w-full rounded-control border-[1.5px] border-soft bg-white px-4 py-3 text-[17px] leading-normal aria-[invalid=true]:border-ink aria-[invalid=true]:shadow-[inset_0_0_0_1.5px_#17191C]";
+const field = "mt-1.5 block w-full rounded-control border-[1.5px] border-soft bg-white px-4 py-3 text-[17px] leading-normal aria-[invalid=true]:border-ink aria-[invalid=true]:shadow-[inset_0_0_0_1.5px_theme(colors.ink.DEFAULT)]";
 
 function Field({ name, label, children }: { name: string; label: string; children: ReactNode }) {
   return (

@@ -64,6 +64,8 @@ export function playStory(story: HTMLElement) {
     [get(".p-foot"), 0.58, 0.61],
   ];
   const header = document.querySelector<HTMLElement>(".site-header")!;
+  const background = (element: Element) => getComputedStyle(element).backgroundColor;
+  const colors = { light: background(document.body), dark: background(dark) };
   const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   const reveals = [...document.querySelectorAll<HTMLElement>(".reveal")];
   /** Text beside the phone: large screens, and phones held sideways. Same condition as in index.css. */
@@ -103,7 +105,7 @@ export function playStory(story: HTMLElement) {
   function setTone(tone: "paper" | "dark" | "page" | "ink") {
     if (header.dataset.tone === tone) return;
     header.dataset.tone = tone;
-    themeColor?.setAttribute("content", { paper: "#FBFBFA", dark: "#17191C", page: "#FBFBFA", ink: "#17191C" }[tone]);
+    themeColor?.setAttribute("content", tone === "dark" || tone === "ink" ? colors.dark : colors.light);
   }
 
   function draw() {

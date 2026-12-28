@@ -76,8 +76,8 @@ export function Story({ opening, example }: Pick<Texts, "opening" | "example">) 
               <p className="p-name">{example.shop}</p>
               <div className="p-menu" />
               <div className="p-photo">
-                <img src={photos.aparelhos.drawing} alt="" width={760} height={507} />
-                <img src={photos.aparelhos.src} alt="" width={1024} height={683} />
+                <img src={photos.aparelhos.drawing} srcSet="/fotos/aparelhos-lapis-600.webp 600w, /fotos/aparelhos-lapis.webp 760w" sizes="280px" alt="" width={760} height={507} />
+                <img src={photos.aparelhos.src} srcSet="/fotos/aparelhos-600.webp 600w, /fotos/aparelhos.webp 1024w" sizes="280px" alt="" width={1024} height={683} />
               </div>
               <p className="p-title">{example.title}</p>
               <p className="p-text">{example.text}</p>
