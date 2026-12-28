@@ -1,6 +1,36 @@
-# UXORA website
+# UXORA
 
-A homepage and two legal pages, in Portuguese (`/`) and English (`/en/`). React, TypeScript, Vite and Tailwind, written out as finished HTML at build time. Only the opening and the contact form of the homepage use JavaScript in the browser (about 5 KB, no React). There are no cookies.
+**Websites, E-commerce & Digital Business Solutions**
+
+UXORA is a digital services company. We create, improve and maintain websites, online stores and booking systems for small and medium-sized businesses in Portugal.
+
+Our mission is to help those businesses grow through technology, without unnecessary technical complexity.
+
+[uxora.pt](https://uxora.pt) (Português) · [uxora.pt/en](https://uxora.pt/en/) (English)
+
+## What we do
+
+- **Website development and redesign:** clear, fast websites that are easy to use on a phone, from a landing page to a full company site.
+- **E-commerce and online stores:** a catalogue, basket and online payments, simple to buy from and to manage.
+- **Online bookings and reservations:** customers choose the service, day and time without needing to call.
+- **Essential integrations:** forms, payments, maps, email, shipping and other services, as part of a website, store or booking project.
+- **Website care (optional):** monthly checks, updates, backups and small changes after launch.
+
+## How we work
+
+1. **Talk:** we learn about the business, its customers and the goal.
+2. **Propose:** the client receives the scope, timing and price in writing.
+3. **Design:** we show the direction before building.
+4. **Build and test:** the client tries everything in a private version, on phone and computer.
+5. **Launch and support:** we hand over access, explain how it works and fix faults for 30 days.
+
+When an existing platform solves the problem well, we use it. The domain, hosting and accounts belong to the client.
+
+To talk about a project, use the [contact form](https://uxora.pt/en/#contacto).
+
+## About this repository
+
+This is the code of the UXORA website: a homepage and two legal pages, in Portuguese (`/`) and English (`/en/`). React, TypeScript, Vite and Tailwind, written out as finished HTML at build time. Only the opening and the contact form of the homepage use JavaScript in the browser (about 5 KB, no React). There are no cookies.
 
 ## Commands
 
