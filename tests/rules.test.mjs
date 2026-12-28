@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { changesBetween, mergeChanges, readChanges, withChanges } from "../src/content/changes.ts";
-import { readEnquiry, whatsappNumber } from "../src/content/enquiry.ts";
+import { readEnquiry, validPhone, whatsappNumber } from "../src/content/enquiry.ts";
 import { pt } from "../src/content/texts.ts";
 
 const place = "how.steps.1.title";
@@ -52,4 +52,9 @@ test("going back to the text of the code removes the change", () => {
 test("texts for places that don't exist are refused", () => {
   assert.equal(readChanges(pt, { "how.steps.9.title": "X" }), null);
   assert.equal(readChanges(pt, { [place]: " " }), null);
+});
+
+test("a phone number is optional, but what is written must be one", () => {
+  for (const phone of ["", "912345678", "+351 912 345 678", "(+44) 20-7946-0958"]) assert.equal(validPhone(phone), true, phone);
+  for (const phone of ["abc not phone", "12345", "912345678 ou 9x"]) assert.equal(validPhone(phone), false, phone);
 });

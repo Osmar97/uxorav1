@@ -55,7 +55,6 @@ export function Story({ opening, example }: Pick<Texts, "opening" | "example">) 
         <div className="story-stage">
           <div className="story-text">
             <div className="story-open">
-              <p className="story-small">{opening.brand}</p>
               <h1>{opening.title}</h1>
               <p>{opening.text}</p>
               <div className="story-links">
@@ -100,12 +99,20 @@ export function Story({ opening, example }: Pick<Texts, "opening" | "example">) 
             </div>
             <div className="phone-touch" />
           </div>
+          {/* The owner's phone, so the notice isn't taken for one on the customer's. */}
+          <div className="phone-owner" aria-hidden="true">
+            <div className="phone-body" />
+            <p>10:24</p>
+          </div>
           <div className="notice">
             <p className="text-small">{example.noticeWhere}</p>
             <p className="text-[19px] font-bold">{example.noticeTitle}</p>
             <p className="text-base">{example.noticeText}</p>
           </div>
           <p className="story-note">{example.note}</p>
+          <a href="#projetos" className="story-skip">
+            {opening.skip}
+          </a>
         </div>
       </div>
     </section>

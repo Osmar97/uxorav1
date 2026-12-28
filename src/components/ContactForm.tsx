@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { paths } from "@/content/paths";
-import { preview } from "@/content/site";
+import { contact, preview } from "@/content/site";
 import type { Lang, Texts } from "@/content/texts";
 import { cn } from "@/lib/utils";
 
-const field = "mt-1.5 block w-full rounded-control border-[1.5px] border-soft bg-white px-4 py-3 text-[17px] leading-normal";
+const field = "mt-1.5 block w-full rounded-control border-[1.5px] border-soft bg-white px-4 py-3 text-[17px] leading-normal aria-[invalid=true]:border-ink aria-[invalid=true]:shadow-[inset_0_0_0_1.5px_#17191C]";
 
 function Field({ name, label, children }: { name: string; label: string; children: ReactNode }) {
   return (
@@ -14,7 +14,12 @@ function Field({ name, label, children }: { name: string; label: string; childre
         {label}
       </label>
       {children}
-      <p id={`${name}-error`} className="mt-1.5 text-small font-semibold" hidden />
+      <p id={`${name}-error`} className="mt-1.5 flex gap-2 text-small font-semibold" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" className="mt-px size-5 shrink-0 fill-none stroke-current" strokeWidth="2.4" strokeLinecap="round">
+          <path d="M12 3C6 3.2 3 7 3 12s3.5 9 9 9 9-4 9-9-3.5-9.2-9-9M12 7.5v5.5M12 16.6v.1" />
+        </svg>
+        <span />
+      </p>
     </div>
   );
 }
@@ -28,7 +33,7 @@ export function ContactForm({ t, lang }: { t: Texts["contact"]; lang: Lang }) {
         data-lang={lang}
         data-name-error={t.nameError}
         data-email-error={t.emailError}
-        data-failed={t.failed}
+        data-phone-error={t.phoneError}
         data-sending={t.sending}
         className="flex flex-col gap-5"
       >
@@ -39,7 +44,7 @@ export function ContactForm({ t, lang }: { t: Texts["contact"]; lang: Lang }) {
           <input id="email" name="email" type="email" autoComplete="email" required maxLength={200} aria-describedby="email-error" className={field} />
         </Field>
         <Field name="phone" label={t.phone}>
-          <input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={30} className={field} />
+          <input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={30} aria-describedby="phone-error" className={field} />
         </Field>
         <fieldset>
           <legend className="font-semibold">{t.need}</legend>
@@ -62,7 +67,14 @@ export function ContactForm({ t, lang }: { t: Texts["contact"]; lang: Lang }) {
         <button type="submit" className={cn(buttonVariants(), "w-full")}>
           {t.button}
         </button>
-        <p role="alert" className="form-failed font-semibold empty:hidden" />
+        <div role="alert" className="empty:hidden">
+          <p className="form-failed font-semibold" hidden>
+            {t.failed}{" "}
+            <a href={contact.whatsapp[lang]} rel="noopener" className="inline-block py-2">
+              {t.whatsapp}
+            </a>
+          </p>
+        </div>
         <p className="text-small text-soft">
           {t.privacy} <a href={paths.privacy[lang]}>{t.privacyLink}</a>
         </p>
@@ -70,6 +82,8 @@ export function ContactForm({ t, lang }: { t: Texts["contact"]; lang: Lang }) {
       <div className="form-sent" role="status" tabIndex={-1} hidden>
         <p className="text-[28px] font-bold leading-[1.1] tracking-[-0.03em]">{t.sentTitle}</p>
         <p className="mt-3 text-lead">{t.sentText}</p>
+        <p className="sent-to mt-1 text-lead font-bold [overflow-wrap:anywhere]" />
+        <p className="mt-3">{t.sentNext}</p>
         {preview && (
           <p className="mt-5 text-small text-soft" lang="pt-PT">
             Pré-visualização: este pedido não foi enviado nem guardado.

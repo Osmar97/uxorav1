@@ -9,15 +9,15 @@ export const pt = {
     share: "Websites, lojas online e reservas para a sua empresa.",
   },
   opening: {
-    brand: "Websites, Lojas Online e Soluções Digitais para Empresas",
     title: "Websites, lojas online e reservas para a sua empresa.",
-    text: "Ajudamos empresas a construir a sua presença digital, a vender online e a aproximar-se dos seus clientes através da tecnologia.",
+    text: "Ajudamos pequenas e médias empresas em Portugal a mostrar o que fazem, a vender online e a receber marcações.",
     button: "Fale-nos do seu projeto",
     link: "Ver os serviços",
     note: "Âmbito e preço combinados por escrito antes de começar.",
+    skip: "Saltar a demonstração",
   },
   example: {
-    steps: ["Primeiro, desenhamos consigo", "Depois, fazemos a sério", "Alguém faz um pedido", "E a sua empresa sabe logo"],
+    steps: ["Primeiro, desenhamos consigo", "Depois, tornamo-lo real", "Alguém faz um pedido", "E a sua empresa sabe logo"],
     shop: "Loja Exemplo",
     title: "Precisa de um portátil?",
     text: "Veja o que temos e peça um orçamento.",
@@ -30,28 +30,18 @@ export const pt = {
     note: "Demonstração ilustrativa, dados fictícios",
   },
   about: {
-    title: "Tecnologia útil, sem complicações.",
-    text: "A UXORA é uma empresa de serviços digitais. Criamos, melhoramos e mantemos websites, lojas online e sistemas de reservas para pequenas e médias empresas.",
-    points: [
-      {
-        title: "A nossa missão",
-        text: "Ajudar pequenas e médias empresas a crescer através da tecnologia, com websites profissionais, lojas online e plataformas digitais que melhoram a visibilidade, a experiência dos clientes e as oportunidades comerciais.",
-      },
-      {
-        title: "O nosso propósito",
-        text: "Tornar as soluções digitais profissionais acessíveis às empresas que querem modernizar-se, atrair clientes e aumentar as vendas, sem complexidade técnica desnecessária.",
-      },
-    ],
+    title: "Quem somos",
+    text: "Uma empresa de serviços digitais que ajuda pequenas e médias empresas a crescer, sem complicações técnicas.",
   },
   services: {
     title: "O que fazemos",
     text: "Escolhemos a tecnologia certa para cada empresa. Sempre que uma plataforma existente resolve bem o problema, é essa que usamos.",
-    when: "Quando faz sentido",
+    when: "Indicado se",
     list: "O que podemos fazer",
     items: [
       {
         title: "Criação e renovação de websites",
-        text: "Um site claro, rápido e fácil de usar no telemóvel, para que os clientes percebam o que faz e saibam como contactá-lo.",
+        text: "Um site claro e rápido, pensado primeiro para o telemóvel, para que os clientes percebam o que faz e saibam como contactá-lo.",
         when: "Não tem site, o atual está desatualizado ou funciona mal no telemóvel.",
         list: [
           "Sites para empresas e negócios locais",
@@ -88,7 +78,7 @@ export const pt = {
           "Horários por serviço e por pessoa",
           "Confirmações por email e lembretes",
           "Cancelamentos e alterações",
-          "Adiantamentos, quando a plataforma o permite",
+          "Pagamento de sinal, se a plataforma o permitir",
           "Ligação à plataforma que já usa",
         ],
         link: "Falar sobre marcações",
@@ -106,10 +96,10 @@ export const pt = {
         "Email",
         "Envios",
       ],
-      note: "As integrações fazem parte de um projeto de website, loja ou reservas.",
+      note: "As integrações fazem parte de um projeto de site, loja ou reservas.",
     },
     care: {
-      title: "Manutenção do website, se a quiser",
+      title: "Manutenção do site, se a quiser",
       text: "Depois de publicarmos o seu site, podemos verificá-lo todos os meses, fazer as atualizações necessárias, confirmar a cópia de segurança e tratar de pequenas alterações. É opcional.",
     },
   },
@@ -143,7 +133,7 @@ export const pt = {
     items: [
       {
         title: "Comércio e retalho",
-        text: "Mostrar os produtos e, quando fizer sentido, vendê-los online.",
+        text: "Mostrar os produtos e, se quiser, vender online.",
       },
       {
         title: "Restauração e hotelaria",
@@ -159,7 +149,7 @@ export const pt = {
       },
       {
         title: "Ginásios e academias",
-        text: "Horários e aulas fáceis de consultar, com marcação online quando fizer sentido.",
+        text: "Horários e aulas fáceis de consultar, com marcação online.",
       },
       {
         title: "Serviços profissionais",
@@ -175,6 +165,24 @@ export const pt = {
       },
     ],
   },
+  work: {
+    title: "Projetos que já fizemos",
+    link: "Ver o site",
+    items: [
+      {
+        title: "RCBOXING",
+        text: "Aulas particulares de boxe em Lisboa. O site mostra os treinos e os preços, recebe marcações e tem uma área de aluno.",
+      },
+      {
+        title: "Kings ’n Company",
+        text: "Rede imobiliária internacional. O site apresenta os serviços e o método, e permite marcar uma conversa.",
+      },
+      {
+        title: "Soul’s Touch by Dani",
+        text: "Massagens ao domicílio. Um site em três línguas, com os tratamentos, os preços e os pedidos de marcação.",
+      },
+    ],
+  },
   why: {
     title: "Porquê a UXORA",
     items: [
@@ -183,31 +191,47 @@ export const pt = {
         text: "O âmbito e o preço ficam por escrito. Os custos de outras empresas aparecem à parte.",
       },
       {
-        title: "Fala com quem faz",
-        text: "Trata diretamente com a equipa do projeto.",
-      },
-      {
         title: "O que é seu fica em seu nome",
         text: "O domínio, o alojamento e as contas pertencem à sua empresa.",
+      },
+      {
+        title: "Fala com quem faz",
+        text: "Trata diretamente com a equipa do projeto. Na Grande Lisboa e na península de Setúbal, também o podemos visitar.",
       },
       {
         title: "A ferramenta certa, não sempre a mesma",
         text: "Escolhemos em função do custo, da manutenção e da sua autonomia.",
       },
-      {
-        title: "Pensado primeiro para o telemóvel",
-        text: "Testamos também no computador antes de publicar.",
-      },
     ],
   },
   team: {
-    title: "Quem somos",
     founder: "Fundador",
     data: "Análise de dados e marketing, Londres",
   },
+  faq: {
+    title: "Antes de nos escrever",
+    items: [
+      {
+        title: "O que faz variar o preço e o prazo?",
+        text: "O número de páginas, produtos ou serviços, as ligações a pagamentos ou reservas, e os textos e fotografias que já tem. Recebe o preço e o prazo por escrito antes de começarmos.",
+      },
+      {
+        title: "Há custos de outras empresas?",
+        text: "Sim, como o domínio, o alojamento e, conforme o projeto, os pagamentos ou a plataforma de reservas. Aparecem à parte na proposta e ficam em seu nome.",
+      },
+      {
+        title: "O que devo ter pronto?",
+        text: "Para a primeira conversa, nada. Basta dizer-nos o que a empresa faz e o que quer melhorar. Se já tiver logótipo, textos ou fotografias, ajudam mais tarde.",
+      },
+      {
+        title: "Já tenho um site. O que lhe acontece?",
+        text: "Construímos o novo numa versão privada, que pode experimentar antes de publicarmos. O domínio continua a ser seu.",
+      },
+    ],
+  },
   contact: {
     title: "Vamos falar do seu projeto",
-    text: "Diga-nos o que precisa. A primeira conversa é gratuita e sem compromisso.",
+    text: "Diga-nos o que precisa. A primeira conversa é gratuita e sem compromisso, e respondemos até ao fim do próximo dia útil.",
     name: "Nome",
     email: "Email",
     phone: "Telefone (opcional)",
@@ -225,11 +249,13 @@ export const pt = {
     privacyLink: "Leia a política de privacidade.",
     nameError: "Escreva o seu nome.",
     emailError: "Escreva um email válido, por exemplo nome@empresa.pt.",
+    phoneError: "Escreva um número com pelo menos 9 algarismos ou deixe este campo vazio.",
     sentTitle: "Recebemos o seu pedido",
-    sentText: "Vamos responder-lhe em breve.",
-    failed: "O pedido não foi enviado. Tente novamente ou escreva-nos pelo WhatsApp.",
-    direct: "Ou escreva-nos diretamente",
-    whatsapp: "Enviar mensagem por WhatsApp",
+    sentText: "Alguém da nossa equipa responde até ao fim do próximo dia útil, para este email:",
+    sentNext: "Segue-se uma primeira conversa, gratuita e sem compromisso. Se o email estiver errado, avise-nos pelo WhatsApp.",
+    failed: "O pedido não foi enviado. O que escreveu continua aqui. Tente novamente ou use o WhatsApp.",
+    direct: "Prefere o WhatsApp?",
+    whatsapp: "Escrever no WhatsApp",
     hours: "Dias úteis, das 9h às 18h. Também o podemos visitar na Grande Lisboa e na península de Setúbal.",
   },
   tagline: "Tecnologia que faz avançar as empresas.",
@@ -244,12 +270,12 @@ export const en: Texts = {
     share: "Websites, online stores and bookings for your business.",
   },
   opening: {
-    brand: "Websites, E-commerce & Digital Business Solutions",
     title: "Websites, online stores and bookings for your business.",
-    text: "We help businesses build their digital presence, sell online and connect with their customers through technology.",
+    text: "We help small and medium-sized businesses in Portugal show what they do, sell online and take bookings.",
     button: "Tell us about your project",
     link: "See our services",
     note: "Scope and price agreed in writing before we start.",
+    skip: "Skip the demonstration",
   },
   example: {
     steps: ["First, we draw it with you", "Then we make it real", "Someone sends an enquiry", "And your business knows at once"],
@@ -265,28 +291,18 @@ export const en: Texts = {
     note: "Illustrative demonstration, fictional data",
   },
   about: {
-    title: "Useful technology, without the complexity.",
-    text: "UXORA is a digital services company. We create, improve and maintain websites, online stores and booking systems for small and medium-sized businesses.",
-    points: [
-      {
-        title: "Our mission",
-        text: "To help small and medium-sized businesses grow through technology, with professional websites, online stores and digital platforms that improve their visibility, customer experience and commercial opportunities.",
-      },
-      {
-        title: "Our purpose",
-        text: "To make professional digital solutions accessible to businesses that want to modernise, attract customers and increase sales, without unnecessary technical complexity.",
-      },
-    ],
+    title: "Who we are",
+    text: "A digital services company that helps small and medium-sized businesses grow, without the technical complexity.",
   },
   services: {
     title: "What we do",
     text: "We choose the right technology for each business. When an existing platform solves the problem well, that is what we use.",
-    when: "When it makes sense",
+    when: "Right for you if",
     list: "What we can do",
     items: [
       {
         title: "Website development and redesign",
-        text: "A clear, fast website that is easy to use on a phone, so customers understand what you do and know how to contact you.",
+        text: "A clear, fast website designed for phones first, so customers understand what you do and know how to contact you.",
         when: "You have no website, the current one is out of date or it works badly on phones.",
         list: [
           "Business and local company websites",
@@ -311,7 +327,7 @@ export const en: Texts = {
           "Order management and customer accounts",
           "Stock and shipping connections, where needed",
         ],
-        note: "Every store starts with an assessment of products, payments, shipping and legal duties.",
+        note: "Every store starts with an assessment of products, payments, shipping and legal requirements.",
         link: "Talk about my store",
       },
       {
@@ -378,11 +394,11 @@ export const en: Texts = {
     items: [
       {
         title: "Shops and retail",
-        text: "Show your products and, when it makes sense, sell them online.",
+        text: "Show your products and, if you wish, sell them online.",
       },
       {
         title: "Restaurants and hospitality",
-        text: "Present your place, location and contacts, with a link to the reservation platform you already use.",
+        text: "Show your place, where it is and how to reach you, with a link to the reservation platform you already use.",
       },
       {
         title: "Beauty and wellbeing",
@@ -393,8 +409,8 @@ export const en: Texts = {
         text: "Present your team, services and ways to get in touch.",
       },
       {
-        title: "Fitness and academies",
-        text: "Timetables and classes that are easy to find, with online booking when it makes sense.",
+        title: "Gyms and fitness studios",
+        text: "Timetables and classes that are easy to find, with online booking.",
       },
       {
         title: "Professional services",
@@ -410,6 +426,24 @@ export const en: Texts = {
       },
     ],
   },
+  work: {
+    title: "Projects we have made",
+    link: "Visit the website",
+    items: [
+      {
+        title: "RCBOXING",
+        text: "Private boxing lessons in Lisbon. The site shows the training and prices, takes bookings and has a student area.",
+      },
+      {
+        title: "Kings ’n Company",
+        text: "An international real estate network. The site presents its services and approach, and lets visitors book a call.",
+      },
+      {
+        title: "Soul’s Touch by Dani",
+        text: "Massage at home. A site in three languages, with treatments, prices and booking requests.",
+      },
+    ],
+  },
   why: {
     title: "Why UXORA",
     items: [
@@ -418,31 +452,47 @@ export const en: Texts = {
         text: "Scope and price are in writing. Other companies’ costs are shown separately.",
       },
       {
-        title: "You talk to the people doing the work",
-        text: "You deal directly with the project team.",
-      },
-      {
         title: "What is yours stays in your name",
         text: "The domain, hosting and accounts belong to your business.",
+      },
+      {
+        title: "You talk to the people doing the work",
+        text: "You deal directly with the project team. In Greater Lisbon and the Setúbal peninsula, we can also visit you.",
       },
       {
         title: "The right tool, not always the same one",
         text: "We choose by cost, maintenance and your independence.",
       },
-      {
-        title: "Designed for phones first",
-        text: "We also test on a computer before launch.",
-      },
     ],
   },
   team: {
-    title: "Who we are",
     founder: "Founder",
     data: "Data analysis and marketing, London",
   },
+  faq: {
+    title: "Before you write to us",
+    items: [
+      {
+        title: "What changes the price and the timing?",
+        text: "The number of pages, products or services, connections to payments or bookings, and the texts and photographs you already have. You receive the price and timing in writing before we start.",
+      },
+      {
+        title: "Are there costs from other companies?",
+        text: "Yes, such as the domain, hosting and, depending on the project, payments or the booking platform. They are shown separately in the proposal and stay in your name.",
+      },
+      {
+        title: "What should I have ready?",
+        text: "For the first conversation, nothing. Just tell us what your business does and what you want to improve. A logo, texts or photographs will help later on.",
+      },
+      {
+        title: "I already have a website. What happens to it?",
+        text: "We build the new one in a private version that you can try before we publish it. The domain stays yours.",
+      },
+    ],
+  },
   contact: {
     title: "Let’s talk about your project",
-    text: "Tell us what you need. The first conversation is free and without obligation.",
+    text: "Tell us what you need. The first conversation is free and without obligation, and we reply by the end of the next working day.",
     name: "Name",
     email: "Email",
     phone: "Phone (optional)",
@@ -460,11 +510,13 @@ export const en: Texts = {
     privacyLink: "Read the privacy policy.",
     nameError: "Enter your name.",
     emailError: "Enter a valid email address, for example name@company.com.",
+    phoneError: "Enter a number with at least 9 digits or leave this field empty.",
     sentTitle: "We have received your enquiry",
-    sentText: "We will reply soon.",
-    failed: "Your enquiry wasn’t sent. Try again or write to us on WhatsApp.",
-    direct: "Or write to us directly",
-    whatsapp: "Send a WhatsApp message",
+    sentText: "Someone from our team will reply by the end of the next working day, to this email address:",
+    sentNext: "Next comes a first conversation, free and without obligation. If the email address is wrong, tell us on WhatsApp.",
+    failed: "Your enquiry wasn’t sent. What you wrote is still here. Try again or use WhatsApp.",
+    direct: "Prefer WhatsApp?",
+    whatsapp: "Write on WhatsApp",
     hours: "Weekdays, 9:00 to 18:00. We can also visit you in Greater Lisbon and the Setúbal peninsula.",
   },
   tagline: "Technology that moves business forward.",

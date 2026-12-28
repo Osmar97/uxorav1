@@ -19,7 +19,7 @@ export const privacy = {
       ],
       [
         "Durante quanto tempo",
-        `Guardamos os pedidos de contacto durante 12 meses. Se houver contrato, aplicam-se os prazos nele indicados e os prazos legais.${showForm ? " Para evitar abusos do formulário, guardamos também o endereço IP de quem o envia, no máximo durante um dia." : ""}`,
+        `Guardamos os pedidos de contacto durante 12 meses. Se houver contrato, aplicam-se os prazos nele indicados e os prazos legais.${showForm ? " Enquanto preenche o formulário, o que escreve fica guardado só no seu browser, até enviar ou fechar o separador. Para evitar abusos do formulário, guardamos também o endereço IP de quem o envia, no máximo durante um dia." : ""}`,
       ],
       [
         "Quem mais tem acesso",
@@ -42,7 +42,7 @@ export const privacy = {
       ],
       [
         "For how long",
-        `We keep enquiries for 12 months. If there is a contract, the periods stated in it and the legal periods apply.${showForm ? " To prevent abuse of the form, we also keep the IP address it is sent from, for one day at most." : ""}`,
+        `We keep enquiries for 12 months. If there is a contract, the periods stated in it and the legal periods apply.${showForm ? " While you fill in the form, what you write is kept only in your browser, until you send it or close the tab. To prevent abuse of the form, we also keep the IP address it is sent from, for one day at most." : ""}`,
       ],
       [
         "Who else has access",
@@ -65,7 +65,7 @@ export const legal = {
     fiction:
       "As empresas, as pessoas e os pedidos mostrados nas demonstrações são fictícios. Não representam clientes nem resultados obtidos.",
     photosTitle: "Fotografias",
-    photos: "As fotografias são ilustrativas e não mostram clientes nem a equipa da UXORA. São usadas com a licença",
+    photos: "As imagens dos projetos mostram os próprios sites. As outras fotografias são ilustrativas e não mostram clientes nem a equipa da UXORA. São usadas com a licença",
     photosEdit: "Foram recortadas, e os desenhos a lápis são as mesmas fotografias com um filtro.",
     by: "de",
     complaintsTitle: "Reclamações",
@@ -80,7 +80,7 @@ export const legal = {
     fiction:
       "The businesses, people and enquiries shown in the demonstrations are fictional. They do not represent clients or results achieved.",
     photosTitle: "Photographs",
-    photos: "The photographs are illustrative and do not show clients or the UXORA team. They are used under the licence",
+    photos: "The project images show the websites themselves. The other photographs are illustrative and do not show clients or the UXORA team. They are used under the licence",
     photosEdit: "They were cropped, and the pencil drawings are the same photographs with a filter.",
     by: "by",
     complaintsTitle: "Complaints",

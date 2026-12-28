@@ -5,7 +5,7 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-ink text-white hover:bg-ink-soft",
+        default: "bg-ink text-white hover:bg-ink-soft focus-visible:outline-ink",
         outline: "bg-white text-ink hover:bg-band",
       },
       size: {

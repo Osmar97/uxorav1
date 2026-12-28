@@ -30,7 +30,7 @@ To talk about a project, use the [contact form](https://uxora.pt/en/#contacto).
 
 ## About this repository
 
-This is the code of the UXORA website: a homepage and two legal pages, in Portuguese (`/`) and English (`/en/`). React, TypeScript, Vite and Tailwind, written out as finished HTML at build time. Only the opening and the contact form of the homepage use JavaScript in the browser (about 5 KB, no React). There are no cookies.
+This is the code of the UXORA website: a homepage and two legal pages, in Portuguese (`/`) and English (`/en/`). React, TypeScript, Vite and Tailwind, written out as finished HTML at build time. Only the opening, the phone menu and the contact form of the homepage use JavaScript in the browser (about 6 KB, no React). There are no cookies.
 
 ## Commands
 
@@ -59,6 +59,7 @@ This is the code of the UXORA website: a homepage and two legal pages, in Portug
 - `wrangler.jsonc` and `wrangler.admin.jsonc`: the settings of those two Workers.
 - `src/components/Story.tsx` and `src/story.ts`: the opening, where a drawn phone becomes a real site as the page scrolls. Without JavaScript, or when the visitor prefers less motion, it is a plain section with the finished phone.
 - `public/fotos/`: photographs under CC BY 2.0 and their pencil versions. The credits in `src/content/site.ts` appear on the legal page and must stay there.
+- `public/projetos/`: pictures of the projects shown on the homepage, listed in `src/content/site.ts`.
 - `tailwind.config.ts` and `src/index.css`: colours and type.
 - `public/_headers`: the security headers. `vercel.json` only sends visitors of the old address to `https://uxora.pt`.
 - `tests/`: checks of the rules that are easy to break: enquiries, changed texts and WhatsApp numbers.
