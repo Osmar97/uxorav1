@@ -390,7 +390,7 @@ export const en: Texts = {
     ],
   },
   who: {
-    title: "For small and medium-sized businesses in Portugal",
+    title: "For small and medium-\u2060sized businesses in Portugal",
     items: [
       {
         title: "Shops and retail",

@@ -19,9 +19,9 @@ export function Home({ lang }: { lang: Lang }) {
       <section id="projetos" className={`${section} bg-mist`}>
         <div className={wrap}>
           <h2>{t.work.title}</h2>
-          <ul className="mt-10 grid gap-x-8 gap-y-14 md:mt-14 md:grid-cols-3">
+          <ul className="mt-10 grid gap-x-8 gap-y-14 sm:grid-cols-3 sm:gap-x-6 md:mt-14 md:gap-x-8">
             {t.work.items.map((p, i) => (
-              <li key={p.title}>
+              <li key={p.title} className="project">
                 <img src={projects[i].image} alt="" width={780} height={1120} loading="lazy" className="h-auto w-full rounded-card" />
                 <h3 className="mt-5">{p.title}</h3>
                 <p className="max-w-[32em] text-soft">{p.text}</p>
@@ -194,7 +194,9 @@ export function Home({ lang }: { lang: Lang }) {
               <a href={contact.whatsapp[lang]} rel="noopener" className={cn(buttonVariants({ variant: "outline" }), "border-[1.5px] border-ink")}>
                 {t.contact.whatsapp}
               </a>
-              <span className="whitespace-nowrap text-[21px] font-bold">{contact.phone}</span>
+              <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="whitespace-nowrap py-2 text-[21px] font-bold no-underline hover:underline">
+                {contact.phone}
+              </a>
             </div>
             {contact.email && (
               <p className="mt-2">

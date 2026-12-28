@@ -183,7 +183,7 @@ export function playStory(story: HTMLElement) {
   }
 
   measure();
-  stopIfTooSmall();
+  // Only with the real fonts: the substitutes are wider and could stop it for nothing.
   document.fonts.ready.then(() => {
     if (still) return;
     measure();
