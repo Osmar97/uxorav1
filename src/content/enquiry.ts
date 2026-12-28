@@ -18,6 +18,9 @@ export interface Enquiry extends NewEnquiry {
 /** Refuses ? & and %, which could add hidden recipients to the email link in the admin page. */
 export const validEmail = (email: string) => email.length <= 200 && /^[^\s@?&%]+@[^\s@?&%]+\.[^\s@?&%]{2,}$/.test(email);
 
+/** Optional, so an empty one is fine. */
+export const validPhone = (phone: string) => !phone || (/^[+\d\s()./-]+$/.test(phone) && phone.replace(/\D/g, "").length >= 9);
+
 /** The number as wa.me needs it, with the country code. Nine digits without one are a Portuguese number. */
 export function whatsappNumber(phone: string) {
   const digits = phone.replace(/\D/g, "");

@@ -32,7 +32,11 @@ const mailbox = {
 
 export const contact = {
   phone: "+351 963 125 443",
-  whatsapp: "https://wa.me/351963125443",
+  /** Opens WhatsApp with a first message written, which the visitor can change. */
+  whatsapp: {
+    pt: `https://wa.me/351963125443?text=${encodeURIComponent("Olá, vi o site da UXORA e gostava de falar sobre um projeto.")}`,
+    en: `https://wa.me/351963125443?text=${encodeURIComponent("Hello, I saw the UXORA website and would like to talk about a project.")}`,
+  } satisfies Record<Lang, string>,
   email: mailbox.works ? mailbox.address : null,
 };
 
@@ -100,6 +104,13 @@ export const photos = {
 
 /** In the order of `services.items` in texts.ts. */
 export const servicePhotos = [photos.tablet, photos.monitor, photos.cartoes];
+
+/** Real projects, in the order of `work.items` in texts.ts. The images are pictures of the sites themselves. */
+export const projects = [
+  { image: "/projetos/rcboxing.webp", url: "https://www.rcboxing.com" },
+  { image: "/projetos/kingsncompany.webp", url: "https://www.kingsncompany.com" },
+  { image: "/projetos/soulstouch.webp", url: "https://soul-s-touch-website.vercel.app" },
+];
 
 export const team = [
   { name: "Osmar Graça", role: "founder" },
