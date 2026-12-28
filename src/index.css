@@ -69,14 +69,22 @@
     @apply bg-paper text-ink;
   }
   .header-talk {
-    @apply grid min-h-11 shrink-0 place-items-center rounded-control bg-ink px-3.5 text-base font-semibold text-white no-underline hover:bg-ink-soft focus-visible:outline-ink md:px-[18px];
+    @apply grid min-h-11 shrink-0 place-items-center rounded-control bg-ink px-3 text-base sm:px-3.5 font-semibold text-white no-underline hover:bg-ink-soft focus-visible:outline-ink md:px-[18px];
   }
   .site-header[data-tone="ink"]:not(:has(.menu[open])) .header-talk,
   .site-header[data-tone="dark"]:not(:has(.menu[open])) .header-talk {
     @apply bg-white text-ink hover:bg-band focus-visible:outline-white;
   }
   .menu summary {
-    @apply grid min-h-11 cursor-pointer list-none place-items-center px-2 text-base font-semibold;
+    @apply flex min-h-11 cursor-pointer list-none items-center gap-1 px-2 text-base font-semibold;
+  }
+  .menu summary svg {
+    @apply size-4 max-[343px]:hidden fill-none stroke-current transition-transform motion-reduce:transition-none;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+  }
+  .menu[open] summary svg {
+    transform: rotate(45deg);
   }
   .menu summary::-webkit-details-marker {
     display: none;
@@ -207,6 +215,35 @@
   .service {
     @apply flex flex-col md:row-span-7 md:grid md:grid-rows-subgrid md:gap-y-0;
   }
+  /* On a tablet held upright the photograph sits beside the text. */
+  @media (min-width: 640px) and (max-width: 899.98px) {
+    .service {
+      @apply relative min-h-[200px] pl-[calc(38%+32px)];
+    }
+    .service .reveal {
+      @apply absolute left-0 top-0 w-[38%];
+    }
+    .service h3 {
+      @apply !mt-0;
+    }
+  }
+
+  /* The whole project opens its site, through the one link it has. */
+  .project {
+    @apply relative;
+  }
+  .project a::after {
+    @apply absolute inset-0 content-[""];
+  }
+  .project img {
+    @apply transition-opacity motion-reduce:transition-none;
+  }
+  .project:hover img {
+    opacity: 0.86;
+  }
+  .project:hover a {
+    text-decoration-thickness: 2px;
+  }
 
   .steps path,
   .more path {
@@ -221,6 +258,9 @@
   }
   .more summary {
     @apply flex cursor-pointer list-none items-center justify-between gap-4 py-3 font-bold;
+  }
+  .more summary:hover {
+    @apply underline decoration-1 underline-offset-4;
   }
   .more summary::-webkit-details-marker {
     display: none;
@@ -237,6 +277,9 @@
   }
   .steps li {
     @apply flex gap-5 lg:block;
+  }
+  .steps li > :last-child {
+    @apply min-w-0 [overflow-wrap:anywhere];
   }
   .steps span {
     @apply relative grid size-14 shrink-0 place-items-center font-hand text-[26px] font-medium leading-none lg:mb-5;
@@ -336,7 +379,7 @@
     @apply bg-ink text-white hover:bg-ink-soft focus-visible:outline-ink;
   }
   .story-text li {
-    font-size: clamp(30px, 8.7vw, 84px);
+    font-size: clamp(30px, 8.7vw, 52px);
   }
   .story-text li:first-child {
     @apply font-hand font-medium text-pencil;
@@ -427,6 +470,9 @@
       right: 46%;
       top: 50%;
       transform: translateY(-50%);
+    }
+    .story-text li {
+      font-size: clamp(30px, 8.7vw, 84px);
     }
     .phone,
     .phone-owner,

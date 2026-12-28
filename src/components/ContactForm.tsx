@@ -79,7 +79,7 @@ export function ContactForm({ t, lang }: { t: Texts["contact"]; lang: Lang }) {
           {t.privacy} <a href={paths.privacy[lang]}>{t.privacyLink}</a>
         </p>
       </form>
-      <div className="form-sent" role="status" tabIndex={-1} hidden>
+      <div className="form-sent outline-offset-[12px]" role="status" tabIndex={-1} hidden>
         <p className="text-[28px] font-bold leading-[1.1] tracking-[-0.03em]">{t.sentTitle}</p>
         <p className="mt-3 text-lead">{t.sentText}</p>
         <p className="sent-to mt-1 text-lead font-bold [overflow-wrap:anywhere]" />

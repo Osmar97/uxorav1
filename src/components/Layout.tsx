@@ -67,20 +67,25 @@ export function Layout({ lang, page = "home", overStory, children }: Props) {
         {w.skip}
       </a>
       <header className="site-header" data-tone={overStory ? "paper" : "page"}>
-        <div className={`${wrap} flex flex-wrap items-center justify-between gap-2 py-2.5 sm:gap-4 md:gap-6`}>
+        <div className={`${wrap} flex flex-wrap items-center justify-between gap-1 py-2.5 sm:gap-4 md:gap-6`}>
           <a href={home} className="mr-auto shrink-0 py-[13px]">
             <Logo className="block h-5 w-auto md:h-[23px]" />
           </a>
           <nav aria-label={w.main} className="hidden gap-5 text-base md:flex lg:gap-[30px]">
             {sections}
           </nav>
-          <a href={paths[page][other]} {...language} className="grid min-h-11 min-w-11 place-items-center text-base no-underline hover:underline max-[389px]:hidden">
+          <a href={paths[page][other]} {...language} className="grid min-h-11 min-w-9 place-items-center text-base sm:min-w-11 no-underline hover:underline max-[389px]:hidden">
             {other === "pt" ? "PT" : "EN"}
             <span className="sr-only">{other === "pt" ? ", versão portuguesa" : ", English version"}</span>
           </a>
           {/* Works without a script. src/entry-client.ts only closes it after a choice. */}
           <details className="menu md:hidden">
-            <summary>Menu</summary>
+            <summary>
+              Menu
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3c-.6 6 .5 12 0 18M3 12c6 .6 12-.5 18 0" />
+              </svg>
+            </summary>
             <nav aria-label={w.main}>
               {sections}
               <a href={paths[page][other]} {...language} className="no-underline hover:underline">
