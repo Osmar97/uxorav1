@@ -1,5 +1,5 @@
 import { DurableObject } from "cloudflare:workers";
-import type { Changes } from "../src/content/changes";
+import { mergeChanges, type Changes } from "../src/content/changes";
 import type { Enquiry, NewEnquiry } from "../src/content/enquiry";
 import type { NoticeResult, Notices } from "../src/content/notice";
 import type { Lang } from "../src/content/texts";
@@ -10,6 +10,8 @@ import { botName, chatThatStarted, sendEmail, sendTelegram, type NoticeEnv } fro
 const KEEP = "-12 months";
 /** A program that floods the form is stopped here. Visitors are then pointed to WhatsApp. */
 const MOST_PER_HOUR = 30;
+/** One address can't use up all of those. */
+const MOST_PER_SENDER = 5;
 
 /**
  * The enquiries and the texts changed in the admin page, in a small database of its own inside Cloudflare.
@@ -34,11 +36,15 @@ export class Store extends DurableObject<NoticeEnv> {
       create index if not exists enquiries_received on enquiries (received);
       create table if not exists site_texts (lang text primary key, changes text not null);
       create table if not exists settings (key text primary key, value text not null);
+      create table if not exists senders (address text not null, sent text not null default (strftime('%Y-%m-%dT%H:%M:%SZ')));
     `);
   }
 
-  /** False when too many arrived in the last hour. */
-  addEnquiry({ name, email, phone, message, lang }: NewEnquiry): boolean {
+  /** False when too many arrived in the last hour, from this sender or in total. */
+  addEnquiry({ name, email, phone, message, lang }: NewEnquiry, sender: string): boolean {
+    this.sql.exec("delete from senders where sent <= strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-1 hour')");
+    const { sent } = this.sql.exec<{ sent: number }>("select count(*) as sent from senders where address = ?", sender).one();
+    if (sent >= MOST_PER_SENDER) return false;
     const { recent } = this.sql
       .exec<{ recent: number }>("select count(*) as recent from enquiries where received > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-1 hour')")
       .one();
@@ -52,6 +58,7 @@ export class Store extends DurableObject<NoticeEnv> {
       message,
       lang,
     );
+    this.sql.exec("insert into senders (address) values (?)", sender);
     return true;
   }
 
@@ -70,6 +77,8 @@ export class Store extends DurableObject<NoticeEnv> {
 
   removeOldEnquiries() {
     this.sql.exec("delete from enquiries where received < strftime('%Y-%m-%dT%H:%M:%SZ', 'now', ?)", KEEP);
+    // The privacy page promises that addresses are kept for one day at most.
+    this.sql.exec("delete from senders");
   }
 
   texts(): Record<Lang, Changes> {
@@ -77,7 +86,8 @@ export class Store extends DurableObject<NoticeEnv> {
     return { pt: {}, en: {}, ...Object.fromEntries(rows.map((row) => [row.lang, JSON.parse(row.changes)])) };
   }
 
-  saveTexts(lang: Lang, changes: Changes) {
+  mergeTexts(lang: Lang, edits: Changes) {
+    const changes = mergeChanges(this.texts()[lang], edits);
     this.sql.exec("insert or replace into site_texts (lang, changes) values (?, ?)", lang, JSON.stringify(changes));
   }
 

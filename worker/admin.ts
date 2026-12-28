@@ -42,7 +42,7 @@ async function api(request: Request, env: StoreEnv, [kind, id]: string[]): Promi
   if (action === "PUT texts/" && (id === "pt" || id === "en")) {
     const changes = readChanges(texts[id], body);
     if (!changes) return reply(400);
-    await data.saveTexts(id, changes);
+    await data.mergeTexts(id, changes);
     return reply(204);
   }
   return reply(404);

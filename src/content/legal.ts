@@ -19,7 +19,7 @@ export const privacy = {
       ],
       [
         "Durante quanto tempo",
-        "Guardamos os pedidos de contacto durante 12 meses. Se houver contrato, aplicam-se os prazos nele indicados e os prazos legais.",
+        `Guardamos os pedidos de contacto durante 12 meses. Se houver contrato, aplicam-se os prazos nele indicados e os prazos legais.${showForm ? " Para evitar abusos do formulário, guardamos também o endereço IP de quem o envia, no máximo durante um dia." : ""}`,
       ],
       [
         "Quem mais tem acesso",
@@ -29,7 +29,7 @@ export const privacy = {
     rightsTitle: "Os seus direitos",
     rights:
       "Pode pedir acesso, correção, apagamento, limitação ou portabilidade dos seus dados e opor-se ao tratamento. Também pode apresentar queixa à",
-    updated: "Última atualização: 25 de dezembro de 2026.",
+    updated: "Última atualização: 28 de dezembro de 2026.",
   },
   en: {
     title: "Privacy",
@@ -42,7 +42,7 @@ export const privacy = {
       ],
       [
         "For how long",
-        "We keep enquiries for 12 months. If there is a contract, the periods stated in it and the legal periods apply.",
+        `We keep enquiries for 12 months. If there is a contract, the periods stated in it and the legal periods apply.${showForm ? " To prevent abuse of the form, we also keep the IP address it is sent from, for one day at most." : ""}`,
       ],
       [
         "Who else has access",
@@ -52,7 +52,7 @@ export const privacy = {
     rightsTitle: "Your rights",
     rights:
       "You can ask for access, correction, deletion, restriction or portability of your data, and object to its processing. You can also complain to the",
-    updated: "Last updated: 25 December 2026.",
+    updated: "Last updated: 28 December 2026.",
   },
 };
 

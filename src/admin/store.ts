@@ -1,4 +1,4 @@
-import { changesBetween, withChanges, type Changes } from "@/content/changes";
+import { withChanges, type Changes, type Edits } from "@/content/changes";
 import type { Enquiry } from "@/content/enquiry";
 import type { NoticeResult, Notices } from "@/content/notice";
 import { texts, type Lang, type Texts } from "@/content/texts";
@@ -9,7 +9,7 @@ export interface Store {
   setAnswered(id: string, answered: boolean): Promise<void>;
   remove(id: string): Promise<void>;
   texts(): Promise<Record<Lang, Texts>>;
-  saveTexts(lang: Lang, value: Texts): Promise<void>;
+  saveTexts(lang: Lang, edits: Edits): Promise<void>;
   notices(): Promise<Notices>;
   testNotices(): Promise<NoticeResult>;
 }
@@ -60,8 +60,8 @@ export function previewStore(): Store {
       list = list.filter((e) => e.id !== id);
     },
     texts: async () => structuredClone(saved),
-    saveTexts: async (lang, value) => {
-      saved[lang] = structuredClone(value);
+    saveTexts: async (lang, edits) => {
+      saved[lang] = withChanges(saved[lang], edits);
     },
     notices: async () => ({ email: "on", telegram: "on" }),
     testNotices: async () => ({ email: "sent", telegram: "sent" }),
@@ -87,7 +87,7 @@ export function serverStore(): Store {
       const saved: Record<Lang, Changes> = await read("texts");
       return { pt: withChanges(texts.pt, saved.pt), en: withChanges(texts.en, saved.en) };
     },
-    saveTexts: async (lang, value) => void (await call("PUT", `texts/${lang}`, changesBetween(texts[lang], value))),
+    saveTexts: async (lang, edits) => void (await call("PUT", `texts/${lang}`, edits)),
     notices: () => read("notices"),
     testNotices: async () => (await call("POST", "notices")).json(),
   };

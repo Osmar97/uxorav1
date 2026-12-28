@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { buttonVariants } from "@/components/ui/button";
-import type { Enquiry } from "@/content/enquiry";
+import { whatsappNumber, type Enquiry } from "@/content/enquiry";
 import { cn } from "@/lib/utils";
 
 const day = new Intl.DateTimeFormat("pt-PT", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
@@ -15,7 +15,7 @@ interface Props {
 
 function Row({ enquiry: e, onAnswered, onRemove }: { enquiry: Enquiry } & Omit<Props, "list">) {
   const [removing, setRemoving] = useState(false);
-  const number = e.phone.replace(/\D/g, "");
+  const number = whatsappNumber(e.phone);
   return (
     <li className="rounded-card bg-white p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4">

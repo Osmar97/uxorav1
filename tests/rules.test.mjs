@@ -1,0 +1,55 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { changesBetween, mergeChanges, readChanges, withChanges } from "../src/content/changes.ts";
+import { readEnquiry, whatsappNumber } from "../src/content/enquiry.ts";
+import { pt } from "../src/content/texts.ts";
+
+const place = "how.steps.1.title";
+const edited = (text) => readChanges(pt, { [place]: text });
+const titles = (texts) => texts.how.steps.map((step) => step.title);
+
+test("WhatsApp numbers get the country code", () => {
+  assert.equal(whatsappNumber("912 345 678"), "351912345678");
+  assert.equal(whatsappNumber("+351 912 345 678"), "351912345678");
+  assert.equal(whatsappNumber("00351 912 345 678"), "351912345678");
+  assert.equal(whatsappNumber("+44 7700 900123"), "447700900123");
+  assert.equal(whatsappNumber(""), "");
+});
+
+test("only enquiries in order are accepted", () => {
+  const good = { name: " Ana ", email: "ana.lopes+site@example.com", lang: "pt" };
+  assert.deepEqual(readEnquiry(good), { name: "Ana", email: good.email, phone: "", message: "", lang: "pt" });
+  for (const bad of [{ name: " " }, { email: "ana" }, { email: "x%40y.pt?bcc=evil@z.pt" }, { lang: "fr" }, { message: "a".repeat(2001) }]) {
+    assert.equal(readEnquiry({ ...good, ...bad }), null);
+  }
+});
+
+test("a changed text never lands on another item", () => {
+  const changes = edited("Proposta clara");
+  assert.equal(titles(withChanges(pt, changes))[1], "Proposta clara");
+  const moved = structuredClone(pt);
+  moved.how.steps.unshift({ title: "Marcar", text: "Novo." });
+  assert.deepEqual(withChanges(moved, changes), moved);
+});
+
+test("texts saved in the old format still show", () => {
+  assert.equal(titles(withChanges(pt, { [place]: "Antigo" }))[1], "Antigo");
+});
+
+test("two people can change different texts", () => {
+  const saved = mergeChanges(edited("Proposta clara"), readChanges(pt, { tagline: "Nova" }));
+  const texts = withChanges(pt, saved);
+  assert.equal(titles(texts)[1], "Proposta clara");
+  assert.equal(texts.tagline, "Nova");
+  assert.deepEqual(changesBetween(pt, texts), { [place]: "Proposta clara", tagline: "Nova" });
+});
+
+test("going back to the text of the code removes the change", () => {
+  assert.deepEqual(mergeChanges(edited("Outra"), edited(pt.how.steps[1].title)), {});
+  assert.deepEqual(mergeChanges({ [place]: "Antigo" }, edited(pt.how.steps[1].title)), {});
+});
+
+test("texts for places that don't exist are refused", () => {
+  assert.equal(readChanges(pt, { "how.steps.9.title": "X" }), null);
+  assert.equal(readChanges(pt, { [place]: " " }), null);
+});

@@ -15,7 +15,16 @@ export interface Enquiry extends NewEnquiry {
   answered: boolean;
 }
 
-export const validEmail = (email: string) => email.length <= 200 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+/** Refuses ? & and %, which could add hidden recipients to the email link in the admin page. */
+export const validEmail = (email: string) => email.length <= 200 && /^[^\s@?&%]+@[^\s@?&%]+\.[^\s@?&%]{2,}$/.test(email);
+
+/** The number as wa.me needs it, with the country code. Nine digits without one are a Portuguese number. */
+export function whatsappNumber(phone: string) {
+  const digits = phone.replace(/\D/g, "");
+  if (phone.trim().startsWith("+")) return digits;
+  if (digits.startsWith("00")) return digits.slice(2);
+  return digits.length === 9 ? `351${digits}` : digits;
+}
 
 /** The enquiry if everything in it is in order. The server never trusts the form. */
 export function readEnquiry(value: unknown): NewEnquiry | null {
