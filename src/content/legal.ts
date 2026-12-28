@@ -59,7 +59,7 @@ export const privacy = {
 export const legal = {
   pt: {
     title: "Informação legal",
-    intro: "Este site apresenta os serviços da UXORA, uma marca usada por",
+    intro: "Este site apresenta os serviços da UXORA, uma marca da",
     rows: ["Denominação", "Marca", "Sede", "NIPC", "Matrícula", "Capital social", "Telefone", "Email"],
     fictionTitle: "Exemplos fictícios",
     fiction:
@@ -74,7 +74,7 @@ export const legal = {
   },
   en: {
     title: "Legal information",
-    intro: "This site presents the services of UXORA, a brand used by",
+    intro: "This site presents the services of UXORA, a brand of",
     rows: ["Company name", "Brand", "Registered office", "Company number (NIPC)", "Registration", "Share capital", "Phone", "Email"],
     fictionTitle: "Fictional examples",
     fiction:

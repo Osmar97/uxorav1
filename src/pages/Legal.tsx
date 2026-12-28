@@ -13,7 +13,7 @@ export function LegalInformation({ lang }: { lang: Lang }) {
     company.office,
     company.taxNumber,
     company.registry,
-    company.shareCapital,
+    company.shareCapital[lang],
     contact.email ? null : contact.phone,
     contact.email,
   ];
@@ -30,7 +30,7 @@ export function LegalInformation({ lang }: { lang: Lang }) {
               values[i] && (
                 <div key={label}>
                   <dt>{label}</dt>
-                  <dd>{values[i]}</dd>
+                  <dd lang={values[i] === company.office || values[i] === company.registry ? "pt-PT" : undefined}>{values[i]}</dd>
                 </div>
               ),
           )}

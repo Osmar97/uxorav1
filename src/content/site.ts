@@ -11,14 +11,14 @@ export const site = {
   url: "https://uxora.pt",
 };
 
-/** The spaces inside numbers are no-break spaces (\u00a0), so a number stays on one line. */
+/** The spaces inside numbers are no-break spaces (\u00a0), so a number stays on one line. The word joiners (\u2060) do the same for the postcode. */
 export const company = {
   name: "Caminhos Obstinados Lda.",
-  office: "Rua Luís de Camões, n.º\u00a0106\u00a0E, 1.º\u00a0Dto., 1300-360 Lisboa",
+  office: "Rua Luís de Camões, n.º\u00a0106\u00a0E, 1.º\u00a0Dto., 1300\u2060-\u2060360\u00a0Lisboa",
   /** NIPC. */
   taxNumber: "517\u00a0316\u00a0340",
   registry: "Conservatória do Registo Comercial de Lisboa, n.º\u00a0517\u00a0316\u00a0340",
-  shareCapital: "5.000\u00a0€",
+  shareCapital: { pt: "5.000\u00a0€", en: "€5,000" } satisfies Record<Lang, string>,
 };
 
 /** True only in `npm run build:preview`: the pages then also show what does not work yet, so it can be reviewed. */
