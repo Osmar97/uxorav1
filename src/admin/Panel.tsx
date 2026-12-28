@@ -62,15 +62,20 @@ export function Panel({ store }: { store: Store }) {
           onRemove={(id) => refresh(() => store.remove(id))}
         />
       )}
-      {tab === "texts" && texts && (
-        <TextEditor
-          texts={texts}
-          onSave={async (lang, value) => {
-            await store.saveTexts(lang, value);
-            setTexts(await store.texts());
-          }}
-        />
-      )}
+      {/* Only hidden, so that unsaved texts survive a visit to another area. */}
+      <div hidden={tab !== "texts"}>
+        {texts && (
+          <TextEditor
+            texts={texts}
+            onSave={async (edits) => {
+              for (const [lang, changed] of edits) await store.saveTexts(lang, changed);
+              const current = await store.texts();
+              setTexts(current);
+              return current;
+            }}
+          />
+        )}
+      </div>
       {tab === "notices" && <NoticePanel store={store} />}
     </>
   );

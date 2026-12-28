@@ -14,6 +14,12 @@ const LONGEST = 20_000;
 /** The first address in wrangler.jsonc. Visitors who come with www or without https are sent to it. */
 const HOME = "https://uxora.pt";
 
+/** The visitor's address. For IPv6 only the first half, because one connection has all the addresses that start with it. */
+function senderOf(request: Request) {
+  const address = request.headers.get("CF-Connecting-IP") ?? "";
+  return address.includes(":") ? address.split("::")[0].split(":").slice(0, 4).join(":") : address;
+}
+
 async function addEnquiry(request: Request, env: Env, ctx: ExecutionContext) {
   const reply = (status: number) => new Response(null, { status, headers: { "Cache-Control": "no-store" } });
   if (request.method !== "POST") return reply(405);
@@ -28,7 +34,7 @@ async function addEnquiry(request: Request, env: Env, ctx: ExecutionContext) {
   }
   if (!enquiry) return reply(400);
   const data = store(env);
-  if (!(await data.addEnquiry(enquiry))) return reply(429);
+  if (!(await data.addEnquiry(enquiry, senderOf(request)))) return reply(429);
   // The visitor doesn't wait for the notices.
   ctx.waitUntil(data.sendNotices());
   return reply(201);

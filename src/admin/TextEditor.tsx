@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { buttonVariants } from "@/components/ui/button";
-import { leaves, withText, type Path } from "@/content/changes";
+import { changesBetween, leaves, withChanges, withText, type Edits, type Path } from "@/content/changes";
 import { preview } from "@/content/site";
 import type { Lang, Texts } from "@/content/texts";
 import { cn } from "@/lib/utils";
@@ -70,7 +70,8 @@ const label = (path: Path) =>
 
 interface Props {
   texts: Record<Lang, Texts>;
-  onSave: (lang: Lang, value: Texts) => Promise<void>;
+  /** Saves the edits and gives back the texts as they are now, with what others saved. */
+  onSave: (edits: [Lang, Edits][]) => Promise<Record<Lang, Texts>>;
 }
 
 export function TextEditor({ texts, onSave }: Props) {
@@ -83,7 +84,10 @@ export function TextEditor({ texts, onSave }: Props) {
   async function save() {
     setState("saving");
     try {
-      for (const l of changed) await onSave(l, drafts[l]);
+      const now = await onSave(changed.map((l) => [l, changesBetween(texts[l], drafts[l])]));
+      // What was written while saving stays as a draft.
+      const rebased = (l: Lang, draft: Texts) => withChanges(now[l], changesBetween(drafts[l], draft));
+      setDrafts((latest) => ({ pt: rebased("pt", latest.pt), en: rebased("en", latest.en) }));
       setState("saved");
     } catch {
       setState("failed");

@@ -43,7 +43,8 @@ This is the code of the UXORA website: a homepage and two legal pages, in Portug
 | `npm run build:cloudflare` | The site for Cloudflare, with the contact form. `wrangler deploy` runs it by itself |
 | `npm run build:admin` | The admin page for Cloudflare. `wrangler deploy -c wrangler.admin.jsonc` runs it by itself |
 | `npm run check:launch` | After a build, lists everything still missing before the final address |
-| `npm run typecheck`, `npm run lint` | Code checks |
+| `npm run check` | Type check and tests. Both Cloudflare builds run it first, so a failure stops the deploy |
+| `npm run lint` | Code style |
 
 ## Where things are
 
@@ -59,8 +60,8 @@ This is the code of the UXORA website: a homepage and two legal pages, in Portug
 - `src/components/Story.tsx` and `src/story.ts`: the opening, where a drawn phone becomes a real site as the page scrolls. Without JavaScript, or when the visitor prefers less motion, it is a plain section with the finished phone.
 - `public/fotos/`: photographs under CC BY 2.0 and their pencil versions. The credits in `src/content/site.ts` appear on the legal page and must stay there.
 - `tailwind.config.ts` and `src/index.css`: colours and type.
-- `vercel.json` and `public/_headers`: the security headers, for Vercel and for Cloudflare. Change both. Only Cloudflare's has `connect-src 'self'`, which the form needs.
-- `supabase/`: functions and database rules of the 2025 site. The current site does not use them. Do not reuse them without the fixes in the security audit.
+- `public/_headers`: the security headers. `vercel.json` only sends visitors of the old address to `https://uxora.pt`.
+- `tests/`: checks of the rules that are easy to break: enquiries, changed texts and WhatsApp numbers.
 
 ## Cloudflare: form and admin page
 
@@ -78,9 +79,9 @@ To set them up, in this order:
 
 After that, every push to `main` updates both. Good to know:
 
-- Changed texts show on the site at once, without a new deploy. A text that is changed in the code later stays as the admin page has it, until it is changed there too.
+- Changed texts show on the site at once, without a new deploy. A text that is changed or moved in the code later replaces the one from the admin page. Texts saved before 28 December 2026 stay as they are until they are saved again.
 - If the database fails, the site shows the texts from the code, and the form says it failed and points to WhatsApp.
-- The form accepts at most 30 enquiries an hour. Enquiries are deleted after 12 months, every night.
+- The form accepts at most 30 enquiries an hour, and 5 from the same address. Enquiries are deleted after 12 months, every night.
 - On the free plan, Cloudflare counts 100,000 requests a day for each kind of use and stops answering above that until midnight UTC.
 - Never rename or remove the `Store` class or its migration. Cloudflare would delete the enquiries.
 - `wrangler dev` needs `.jurisdiction("eu")` taken out of `worker/store.ts` while testing, because the local version doesn't support it. Also take out `routes` in `wrangler.jsonc`, or every page is sent to the real address.
