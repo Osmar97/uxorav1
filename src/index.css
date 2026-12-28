@@ -11,6 +11,8 @@
   }
   body {
     @apply flex min-h-screen flex-col bg-paper font-sans text-[17px] leading-[1.5] text-ink;
+    /* Very large text breaks a long word instead of widening the page. */
+    overflow-wrap: break-word;
   }
   h1,
   h2 {
@@ -56,7 +58,7 @@
 
 @layer components {
   .skip-link {
-    @apply absolute left-2 top-2 z-30 -translate-y-24 rounded-control bg-ink px-5 py-3 font-semibold text-white focus:translate-y-0;
+    @apply absolute left-2 top-2 z-30 -translate-y-[calc(100%+8px)] rounded-control bg-ink px-5 py-3 font-semibold text-white focus:translate-y-0;
   }
 
   .site-header {
@@ -101,7 +103,7 @@
     @apply bg-ink text-white;
   }
   .story-stage {
-    @apply mx-auto grid max-w-[1280px] justify-items-center gap-10 px-6 py-16;
+    @apply mx-auto grid max-w-[1280px] grid-cols-[minmax(0,1fr)] justify-items-center gap-10 px-6 py-16;
   }
   .story-text {
     @apply w-full;
@@ -146,9 +148,9 @@
     @apply relative h-[600px] w-[300px];
   }
   .phone-body {
-    @apply absolute inset-0 rounded-[46px] bg-[#0B0C0E];
+    @apply absolute inset-0 rounded-[46px] bg-device;
     box-shadow:
-      0 0 0 1.5px #5b6068,
+      0 0 0 1.5px theme("colors.device.edge"),
       0 40px 60px -30px rgb(0 0 0 / 0.6);
   }
   .phone-screen {
@@ -189,7 +191,7 @@
     opacity: 0;
   }
   .p-foot {
-    @apply left-[18px] top-[514px] text-[14px] text-[#555b63];
+    @apply left-[18px] top-[514px] text-[14px] text-soft;
   }
   .phone-drawing,
   .phone-hint,
@@ -412,10 +414,10 @@
     transform-origin: 50% 0;
   }
   .phone-owner .phone-body {
-    @apply bg-[#2A2E33] opacity-100;
+    @apply bg-device-back opacity-100;
     box-shadow:
-      inset 0 0 0 10px #0b0c0e,
-      0 0 0 1.5px #5b6068,
+      inset 0 0 0 10px theme("colors.device.DEFAULT"),
+      0 0 0 1.5px theme("colors.device.edge"),
       0 40px 60px -30px rgb(0 0 0 / 0.6);
   }
   .phone-owner p {
@@ -517,6 +519,23 @@
     .story-open .story-small:last-child {
       @apply mb-0 mt-1;
     }
+  }
+}
+
+/* High-contrast modes remove backgrounds and shadows, so shapes need a line and the drawing the text colour. */
+@media (forced-colors: active) {
+  .header-talk,
+  .story-links a:first-child,
+  .contact-form button,
+  .contact-form,
+  .phone-body,
+  .p-button,
+  .notice {
+    border: 1px solid;
+  }
+  .phone-drawing path,
+  .phone-hint path {
+    stroke: CanvasText;
   }
 }
 

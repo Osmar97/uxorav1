@@ -194,7 +194,7 @@ export function Home({ lang }: { lang: Lang }) {
               <a href={contact.whatsapp[lang]} rel="noopener" className={cn(buttonVariants({ variant: "outline" }), "border-[1.5px] border-ink")}>
                 {t.contact.whatsapp}
               </a>
-              <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="whitespace-nowrap py-2 text-[21px] font-bold no-underline hover:underline">
+              <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="py-2 text-[21px] font-bold no-underline hover:underline">
                 {contact.phone}
               </a>
             </div>

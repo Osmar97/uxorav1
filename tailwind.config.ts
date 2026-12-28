@@ -17,6 +17,8 @@ export default {
         // The finished page. Colour comes only from the photographs.
         ink: { DEFAULT: "#17191C", soft: "#3A3E44" },
         soft: "#4D535B",
+        // The phones in the opening.
+        device: { DEFAULT: "#0B0C0E", back: "#2A2E33", edge: "#5B6068" },
         mist: "#EDEEEF",
         band: "#D3D6D9",
         line: "#C9CDD1",
